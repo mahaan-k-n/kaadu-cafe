@@ -1,0 +1,28 @@
+{
+  "name": "kaadu-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "migrate": "node src/cli.ts migrate",
+    "seed": "node src/cli.ts seed",
+    "test": "node --test --test-concurrency=1 \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "demo": "node scripts/demo.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "^18.7.0-beta.19",
+    "typescript": "^7.0.2"
+  }
+}

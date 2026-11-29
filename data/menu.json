@@ -1,0 +1,1218 @@
+{
+ "cats": {
+  "si": "South Indian",
+  "meals": "Meals & rice",
+  "bev": "Beverages",
+  "snack": "Snacks",
+  "dessert": "Desserts",
+  "pack": "Made by us · to go",
+  "combo": "Combos"
+ },
+ "menu": [
+  {
+   "id": "idli",
+   "name": "Idli Sambar",
+   "desc": "2 soft rice cakes with sambar & 2 chutneys",
+   "price": 80,
+   "cat": "si",
+   "veg": true,
+   "prep": 4,
+   "eat": 10,
+   "allergens": [],
+   "spice": 1,
+   "pop": true,
+   "kn": "ಇಡ್ಲಿ ಸಾಂಬಾರ್"
+  },
+  {
+   "id": "vada",
+   "name": "Medu Vada",
+   "desc": "2 crispy vadas with sambar & coconut chutney",
+   "price": 70,
+   "cat": "si",
+   "veg": true,
+   "prep": 5,
+   "eat": 8,
+   "allergens": [],
+   "spice": 1,
+   "kn": "ಮೆದು ವಡೆ"
+  },
+  {
+   "id": "masala",
+   "name": "Masala Dosa",
+   "desc": "Crispy dosa with spiced potato filling & chutneys",
+   "price": 110,
+   "cat": "si",
+   "veg": true,
+   "prep": 8,
+   "eat": 12,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 2,
+   "pop": true,
+   "kn": "ಮಸಾಲೆ ದೋಸೆ"
+  },
+  {
+   "id": "ghee",
+   "name": "Ghee Roast Dosa",
+   "desc": "Rich, crisp and golden",
+   "price": 120,
+   "cat": "si",
+   "veg": true,
+   "prep": 8,
+   "eat": 12,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 1,
+   "kn": "ತುಪ್ಪದ ರೋಸ್ಟ್ ದೋಸೆ"
+  },
+  {
+   "id": "eggdosa",
+   "name": "Egg Dosa",
+   "desc": "Crisp dosa with a spiced egg spread",
+   "price": 120,
+   "cat": "si",
+   "veg": false,
+   "prep": 8,
+   "eat": 12,
+   "allergens": [
+    "egg",
+    "dairy"
+   ],
+   "spice": 1,
+   "kn": "ಮೊಟ್ಟೆ ದೋಸೆ"
+  },
+  {
+   "id": "benne",
+   "name": "Benne Dosa",
+   "desc": "Butter dosa, golden and crisp, Davangere style",
+   "price": 120,
+   "cat": "si",
+   "veg": true,
+   "prep": 8,
+   "eat": 12,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 0,
+   "chef": true,
+   "kn": "ಬೆಣ್ಣೆ ದೋಸೆ"
+  },
+  {
+   "id": "pongal",
+   "name": "Ven Pongal",
+   "desc": "Soft rice & moong dal, ghee, pepper & cashews",
+   "price": 90,
+   "cat": "si",
+   "veg": true,
+   "prep": 5,
+   "eat": 10,
+   "allergens": [
+    "dairy",
+    "nuts"
+   ],
+   "spice": 1,
+   "kn": "ವೆನ್ ಪೊಂಗಲ್"
+  },
+  {
+   "id": "mysore",
+   "name": "Mysore Masala Dosa",
+   "desc": "Spicy red chutney inside, potato masala",
+   "price": 130,
+   "cat": "si",
+   "veg": true,
+   "prep": 9,
+   "eat": 12,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 3,
+   "chef": true,
+   "kn": "ಮೈಸೂರು ಮಸಾಲೆ ದೋಸೆ"
+  },
+  {
+   "id": "idlighee",
+   "name": "Ghee Podi Idli",
+   "desc": "3 idlis tossed in gunpowder podi & ghee",
+   "price": 100,
+   "cat": "si",
+   "veg": true,
+   "prep": 5,
+   "eat": 10,
+   "allergens": [
+    "dairy",
+    "peanuts"
+   ],
+   "spice": 2,
+   "kn": "ತುಪ್ಪ ಪೊಡಿ ಇಡ್ಲಿ"
+  },
+  {
+   "id": "minimeals",
+   "name": "Mini Meals",
+   "desc": "Rice, sambar, rasam, 2 curries, curd, payasam",
+   "price": 150,
+   "cat": "meals",
+   "veg": true,
+   "prep": 6,
+   "eat": 20,
+   "allergens": [
+    "dairy",
+    "nuts",
+    "gluten"
+   ],
+   "spice": 2,
+   "pop": true,
+   "kn": "ಮಿನಿ ಮೀಲ್ಸ್"
+  },
+  {
+   "id": "lemonrice",
+   "name": "Lemon Rice",
+   "desc": "Tempered with peanuts & curry leaves",
+   "price": 90,
+   "cat": "meals",
+   "veg": true,
+   "prep": 4,
+   "eat": 10,
+   "allergens": [
+    "peanuts"
+   ],
+   "spice": 1,
+   "kn": "ನಿಂಬೆ ಚಿತ್ರಾನ್ನ"
+  },
+  {
+   "id": "vbiryani",
+   "name": "Veg Biryani",
+   "desc": "Slow-cooked with raita",
+   "price": 160,
+   "cat": "meals",
+   "veg": true,
+   "prep": 12,
+   "eat": 18,
+   "allergens": [
+    "dairy",
+    "nuts"
+   ],
+   "spice": 2,
+   "kn": "ವೆಜ್ ಬಿರಿಯಾನಿ"
+  },
+  {
+   "id": "parotta",
+   "name": "Parotta Kurma",
+   "desc": "2 flaky parottas with veg kurma",
+   "price": 110,
+   "cat": "meals",
+   "veg": true,
+   "prep": 9,
+   "eat": 14,
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "spice": 2,
+   "kn": "ಪರೋಟ ಕುರ್ಮ"
+  },
+  {
+   "id": "chickbiryani",
+   "name": "Chicken Biryani",
+   "desc": "Slow-cooked, with raita",
+   "price": 190,
+   "cat": "meals",
+   "veg": false,
+   "prep": 12,
+   "eat": 18,
+   "allergens": [
+    "dairy",
+    "nuts"
+   ],
+   "spice": 2,
+   "kn": "ಚಿಕನ್ ಬಿರಿಯಾನಿ"
+  },
+  {
+   "id": "coffee",
+   "name": "Filter Coffee",
+   "desc": "Tumbler-style south Indian filter kaapi",
+   "price": 50,
+   "cat": "bev",
+   "veg": true,
+   "prep": 2,
+   "eat": 5,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 0,
+   "pop": true,
+   "kn": "ಫಿಲ್ಟರ್ ಕಾಫಿ"
+  },
+  {
+   "id": "coldcoffee",
+   "name": "Cold Coffee",
+   "desc": "Rich & creamy, house blend",
+   "price": 170,
+   "cat": "bev",
+   "veg": true,
+   "prep": 4,
+   "eat": 8,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 0,
+   "kn": "ಕೋಲ್ಡ್ ಕಾಫಿ"
+  },
+  {
+   "id": "masalatea",
+   "name": "Masala Tea",
+   "desc": "Ginger, cardamom, tulsi, forest blend",
+   "price": 50,
+   "cat": "bev",
+   "veg": true,
+   "prep": 2,
+   "eat": 5,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 1,
+   "kn": "ಮಸಾಲೆ ಚಹಾ"
+  },
+  {
+   "id": "lemon",
+   "name": "Fresh Lime Soda",
+   "desc": "Sweet or salted, with mint",
+   "price": 70,
+   "cat": "bev",
+   "veg": true,
+   "prep": 2,
+   "eat": 5,
+   "allergens": [],
+   "spice": 0,
+   "kn": "ನಿಂಬೆ ಸೋಡಾ"
+  },
+  {
+   "id": "coconut",
+   "name": "Tender Coconut",
+   "desc": "Fresh from the grove",
+   "price": 90,
+   "cat": "bev",
+   "veg": true,
+   "prep": 1,
+   "eat": 5,
+   "allergens": [],
+   "spice": 0,
+   "kn": "ಎಳನೀರು"
+  },
+  {
+   "id": "sandwich",
+   "name": "Veg Club Sandwich",
+   "desc": "3-layer, grilled, with chips",
+   "price": 140,
+   "cat": "snack",
+   "veg": true,
+   "prep": 7,
+   "eat": 10,
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "spice": 1,
+   "kn": "ವೆಜ್ ಕ್ಲಬ್ ಸ್ಯಾಂಡ್‌ವಿಚ್"
+  },
+  {
+   "id": "cutlet",
+   "name": "Veg Cutlet",
+   "desc": "Spiced potato & peas, 2 pcs with mint chutney",
+   "price": 110,
+   "cat": "snack",
+   "veg": true,
+   "prep": 6,
+   "eat": 8,
+   "allergens": [
+    "gluten"
+   ],
+   "spice": 2,
+   "kn": "ವೆಜ್ ಕಟ್ಲೆಟ್"
+  },
+  {
+   "id": "chickcutlet",
+   "name": "Chicken Cutlet",
+   "desc": "Crumb-fried, 2 pcs with mint chutney",
+   "price": 130,
+   "cat": "snack",
+   "veg": false,
+   "prep": 7,
+   "eat": 8,
+   "allergens": [
+    "gluten",
+    "egg"
+   ],
+   "spice": 2,
+   "kn": "ಚಿಕನ್ ಕಟ್ಲೆಟ್"
+  },
+  {
+   "id": "gulab",
+   "name": "Gulab Jamun",
+   "desc": "2 pcs, warm, served with ice cream",
+   "price": 100,
+   "cat": "dessert",
+   "veg": true,
+   "prep": 2,
+   "eat": 5,
+   "allergens": [
+    "dairy",
+    "gluten",
+    "nuts"
+   ],
+   "spice": 0,
+   "kn": "ಗುಲಾಬ್ ಜಾಮೂನ್"
+  },
+  {
+   "id": "halwa",
+   "name": "Kesari Bhath",
+   "desc": "Rava halwa, saffron, cashews & raisins",
+   "price": 80,
+   "cat": "dessert",
+   "veg": true,
+   "prep": 2,
+   "eat": 5,
+   "allergens": [
+    "dairy",
+    "nuts",
+    "gluten"
+   ],
+   "spice": 0,
+   "chef": true,
+   "kn": "ಕೇಸರಿ ಬಾತ್"
+  },
+  {
+   "id": "chips",
+   "name": "Banana Chips 200 g",
+   "desc": "Sun-fried in coconut oil · made by us",
+   "price": 120,
+   "cat": "pack",
+   "veg": true,
+   "prep": 0,
+   "eat": 0,
+   "pack": true,
+   "allergens": [],
+   "spice": 1,
+   "kn": "ಬಾಳೆಕಾಯಿ ಚಿಪ್ಸ್ 200 ಗ್ರಾಂ"
+  },
+  {
+   "id": "jackfruit",
+   "name": "Jackfruit Halwa 250 g",
+   "desc": "Small-batch, ghee-rich · made by us",
+   "price": 220,
+   "cat": "pack",
+   "veg": true,
+   "prep": 0,
+   "eat": 0,
+   "pack": true,
+   "allergens": [
+    "dairy",
+    "nuts"
+   ],
+   "spice": 0,
+   "kn": "ಹಲಸಿನ ಹಲ್ವಾ 250 ಗ್ರಾಂ"
+  },
+  {
+   "id": "pickle",
+   "name": "Mango Pickle 300 g",
+   "desc": "Stone-ground spices · made by us",
+   "price": 160,
+   "cat": "pack",
+   "veg": true,
+   "prep": 0,
+   "eat": 0,
+   "pack": true,
+   "allergens": [],
+   "spice": 3,
+   "kn": "ಮಾವಿನ ಉಪ್ಪಿನಕಾಯಿ 300 ಗ್ರಾಂ"
+  },
+  {
+   "id": "cb1",
+   "name": "Quick Breakfast",
+   "desc": "Idli Sambar + Filter Coffee",
+   "price": 120,
+   "cat": "combo",
+   "veg": true,
+   "prep": 5,
+   "eat": 12,
+   "includes": [
+    "idli",
+    "coffee"
+   ],
+   "was": 130,
+   "pop": false,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 1,
+   "kn": "ಬೆಳಗಿನ ಕಾಂಬೋ"
+  },
+  {
+   "id": "cb2",
+   "name": "Dosa & Filter Coffee",
+   "desc": "Masala Dosa + Filter Coffee",
+   "price": 145,
+   "cat": "combo",
+   "veg": true,
+   "prep": 8,
+   "eat": 14,
+   "includes": [
+    "masala",
+    "coffee"
+   ],
+   "was": 160,
+   "pop": false,
+   "allergens": [
+    "dairy"
+   ],
+   "spice": 2,
+   "kn": "ದೋಸೆ ಮತ್ತು ಕಾಫಿ"
+  },
+  {
+   "id": "cb3",
+   "name": "Highway Meal",
+   "desc": "Mini Meals + Fresh Lime Soda + Kesari Bhath",
+   "price": 260,
+   "cat": "combo",
+   "veg": true,
+   "prep": 6,
+   "eat": 22,
+   "includes": [
+    "minimeals",
+    "lemon",
+    "halwa"
+   ],
+   "was": 300,
+   "pop": true,
+   "allergens": [
+    "dairy",
+    "nuts",
+    "gluten"
+   ],
+   "spice": 2,
+   "kn": "ಹೈವೇ ಊಟ"
+  },
+  {
+   "id": "cb4",
+   "name": "Tea-time Snack",
+   "desc": "Veg Cutlet + Masala Tea",
+   "price": 140,
+   "cat": "combo",
+   "veg": true,
+   "prep": 6,
+   "eat": 9,
+   "includes": [
+    "cutlet",
+    "masalatea"
+   ],
+   "was": 160,
+   "pop": false,
+   "allergens": [
+    "gluten",
+    "dairy"
+   ],
+   "spice": 2,
+   "kn": "ಟೀ ಟೈಮ್ ಸ್ನ್ಯಾಕ್"
+  }
+ ],
+ "sets": [
+  {
+   "id": "gs1",
+   "name": "Idli · Vada · Coffee set",
+   "desc": "2 idli, 1 vada, filter coffee",
+   "price": 140,
+   "prep": 5,
+   "eat": 12
+  },
+  {
+   "id": "gs2",
+   "name": "Dosa & Coffee set",
+   "desc": "Masala dosa, filter coffee",
+   "price": 150,
+   "prep": 8,
+   "eat": 14
+  },
+  {
+   "id": "gs3",
+   "name": "Mini Meals set",
+   "desc": "Full meals plate",
+   "price": 150,
+   "prep": 6,
+   "eat": 20
+  }
+ ],
+ "tables": [
+  "T01",
+  "T02",
+  "T03",
+  "T04",
+  "T05",
+  "T06",
+  "T07",
+  "T08"
+ ],
+ "bays": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6"
+ ],
+ "builders": {
+  "dosa": {
+   "name": "Your Dosa",
+   "kn": "ನಿಮ್ಮ ದೋಸೆ",
+   "title": "Build your dosa",
+   "titleKn": "ನಿಮ್ಮ ದೋಸೆ ಮಾಡಿ",
+   "blurb": "Pick the dosa, what goes inside, and what comes with it.",
+   "blurbKn": "ದೋಸೆ, ಒಳಗೆ ಏನು, ಜೊತೆಗೆ ಏನು ಆರಿಸಿ.",
+   "cat": "si",
+   "prep": 6,
+   "eat": 12,
+   "groups": [
+    {
+     "k": "type",
+     "label": "The dosa",
+     "one": true,
+     "base": true,
+     "def": "masala",
+     "opts": [
+      {
+       "k": "plain",
+       "n": "Plain dosa",
+       "kn": "ಸಾದಾ ದೋಸೆ",
+       "p": 60
+      },
+      {
+       "k": "masala",
+       "n": "Masala dosa",
+       "kn": "ಮಸಾಲೆ ದೋಸೆ",
+       "p": 90
+      },
+      {
+       "k": "mysore",
+       "n": "Mysore masala",
+       "kn": "ಮೈಸೂರು ಮಸಾಲೆ",
+       "p": 110
+      },
+      {
+       "k": "ghee",
+       "n": "Ghee roast",
+       "kn": "ತುಪ್ಪದ ರೋಸ್ಟ್",
+       "p": 100
+      },
+      {
+       "k": "rava",
+       "n": "Rava dosa",
+       "kn": "ರವಾ ದೋಸೆ",
+       "p": 95
+      },
+      {
+       "k": "set",
+       "n": "Set dosa (3)",
+       "kn": "ಸೆಟ್ ದೋಸೆ (3)",
+       "p": 80
+      }
+     ]
+    },
+    {
+     "k": "fill",
+     "label": "Add inside",
+     "many": true,
+     "max": 2,
+     "opts": [
+      {
+       "k": "cheese",
+       "n": "Cheese",
+       "kn": "ಚೀಸ್",
+       "p": 30
+      },
+      {
+       "k": "paneer",
+       "n": "Paneer",
+       "kn": "ಪನೀರ್",
+       "p": 40
+      },
+      {
+       "k": "palya",
+       "n": "Extra potato palya",
+       "kn": "ಹೆಚ್ಚು ಆಲೂ ಪಲ್ಯ",
+       "p": 20
+      },
+      {
+       "k": "onion",
+       "n": "Onion",
+       "kn": "ಈರುಳ್ಳಿ",
+       "p": 10
+      },
+      {
+       "k": "egg",
+       "n": "Egg",
+       "kn": "ಮೊಟ್ಟೆ",
+       "p": 25,
+       "veg": false
+      }
+     ]
+    },
+    {
+     "k": "side",
+     "label": "Served with",
+     "many": true,
+     "max": 3,
+     "def": [
+      "coconut",
+      "sambar"
+     ],
+     "opts": [
+      {
+       "k": "coconut",
+       "n": "Coconut chutney",
+       "kn": "ತೆಂಗಿನ ಚಟ್ನಿ",
+       "p": 0
+      },
+      {
+       "k": "tomato",
+       "n": "Tomato chutney",
+       "kn": "ಟೊಮೆಟೊ ಚಟ್ನಿ",
+       "p": 0
+      },
+      {
+       "k": "sambar",
+       "n": "Sambar",
+       "kn": "ಸಾಂಬಾರ್",
+       "p": 0
+      },
+      {
+       "k": "podi",
+       "n": "Gunpowder podi",
+       "kn": "ಖಾರದ ಪುಡಿ",
+       "p": 5
+      }
+     ]
+    },
+    {
+     "k": "fat",
+     "label": "Finish",
+     "one": true,
+     "opts": [
+      {
+       "k": "asis",
+       "n": "As it comes",
+       "kn": "ಹಾಗೇ",
+       "p": 0
+      },
+      {
+       "k": "butter",
+       "n": "Butter",
+       "kn": "ಬೆಣ್ಣೆ",
+       "p": 15
+      },
+      {
+       "k": "gheef",
+       "n": "Ghee",
+       "kn": "ತುಪ್ಪ",
+       "p": 20
+      }
+     ]
+    }
+   ]
+  },
+  "coffee": {
+   "name": "Your Coffee",
+   "kn": "ನಿಮ್ಮ ಕಾಫಿ",
+   "title": "Make your coffee",
+   "titleKn": "ನಿಮ್ಮ ಕಾಫಿ ಮಾಡಿ",
+   "blurb": "Choose the drink, size, milk and sweetness.",
+   "blurbKn": "ಪಾನೀಯ, ಗಾತ್ರ, ಹಾಲು, ಸಿಹಿ ಆರಿಸಿ.",
+   "cat": "bev",
+   "prep": 3,
+   "eat": 8,
+   "groups": [
+    {
+     "k": "drink",
+     "label": "The drink",
+     "one": true,
+     "base": true,
+     "def": "cappuccino",
+     "opts": [
+      {
+       "k": "filter",
+       "n": "Filter coffee",
+       "kn": "ಫಿಲ್ಟರ್ ಕಾಫಿ",
+       "p": 40
+      },
+      {
+       "k": "americano",
+       "n": "Americano",
+       "kn": "ಅಮೆರಿಕಾನೋ",
+       "p": 70
+      },
+      {
+       "k": "cappuccino",
+       "n": "Cappuccino",
+       "kn": "ಕ್ಯಾಪುಚಿನೋ",
+       "p": 90
+      },
+      {
+       "k": "latte",
+       "n": "Latte",
+       "kn": "ಲಾಟೆ",
+       "p": 100
+      },
+      {
+       "k": "mocha",
+       "n": "Mocha",
+       "kn": "ಮೋಕಾ",
+       "p": 120
+      },
+      {
+       "k": "cold",
+       "n": "Cold coffee",
+       "kn": "ಕೋಲ್ಡ್ ಕಾಫಿ",
+       "p": 110
+      },
+      {
+       "k": "hotchoc",
+       "n": "Hot chocolate",
+       "kn": "ಹಾಟ್ ಚಾಕೊಲೇಟ್",
+       "p": 110
+      }
+     ]
+    },
+    {
+     "k": "size",
+     "label": "Size",
+     "one": true,
+     "def": "regular",
+     "opts": [
+      {
+       "k": "small",
+       "n": "Small",
+       "kn": "ಸಣ್ಣ",
+       "p": 0
+      },
+      {
+       "k": "regular",
+       "n": "Regular",
+       "kn": "ಮಧ್ಯಮ",
+       "p": 20
+      },
+      {
+       "k": "large",
+       "n": "Large",
+       "kn": "ದೊಡ್ಡ",
+       "p": 40
+      }
+     ]
+    },
+    {
+     "k": "milk",
+     "label": "Milk",
+     "one": true,
+     "opts": [
+      {
+       "k": "full",
+       "n": "Full cream",
+       "kn": "ಪೂರ್ಣ ಹಾಲು",
+       "p": 0
+      },
+      {
+       "k": "toned",
+       "n": "Toned",
+       "kn": "ಟೋನ್ಡ್",
+       "p": 0
+      },
+      {
+       "k": "oat",
+       "n": "Oat",
+       "kn": "ಓಟ್",
+       "p": 30
+      },
+      {
+       "k": "almond",
+       "n": "Almond",
+       "kn": "ಬಾದಾಮಿ",
+       "p": 30
+      }
+     ]
+    },
+    {
+     "k": "sugar",
+     "label": "Sugar",
+     "one": true,
+     "def": "regular",
+     "opts": [
+      {
+       "k": "none",
+       "n": "No sugar",
+       "kn": "ಸಕ್ಕರೆ ಬೇಡ",
+       "p": 0
+      },
+      {
+       "k": "less",
+       "n": "Less",
+       "kn": "ಕಡಿಮೆ",
+       "p": 0
+      },
+      {
+       "k": "regular",
+       "n": "Regular",
+       "kn": "ಸಾಮಾನ್ಯ",
+       "p": 0
+      },
+      {
+       "k": "extra",
+       "n": "Extra",
+       "kn": "ಹೆಚ್ಚು",
+       "p": 0
+      }
+     ]
+    },
+    {
+     "k": "extra",
+     "label": "Extras",
+     "many": true,
+     "max": 3,
+     "opts": [
+      {
+       "k": "shot",
+       "n": "Extra shot",
+       "kn": "ಹೆಚ್ಚು ಶಾಟ್",
+       "p": 30
+      },
+      {
+       "k": "vanilla",
+       "n": "Vanilla",
+       "kn": "ವೆನಿಲ್ಲಾ",
+       "p": 20
+      },
+      {
+       "k": "caramel",
+       "n": "Caramel",
+       "kn": "ಕ್ಯಾರಮೆಲ್",
+       "p": 20
+      },
+      {
+       "k": "hazelnut",
+       "n": "Hazelnut",
+       "kn": "ಹ್ಯಾಝಲ್‌ನಟ್",
+       "p": 20
+      },
+      {
+       "k": "cream",
+       "n": "Whipped cream",
+       "kn": "ಕ್ರೀಮ್",
+       "p": 20
+      },
+      {
+       "k": "choc",
+       "n": "Chocolate drizzle",
+       "kn": "ಚಾಕೊಲೇಟ್",
+       "p": 15
+      }
+     ]
+    }
+   ]
+  },
+  "sandwich": {
+   "name": "Your Sandwich",
+   "kn": "ನಿಮ್ಮ ಸ್ಯಾಂಡ್‌ವಿಚ್",
+   "title": "Stack your sandwich",
+   "titleKn": "ನಿಮ್ಮ ಸ್ಯಾಂಡ್‌ವಿಚ್ ಮಾಡಿ",
+   "blurb": "Pick the bread and filling, then stack on extras.",
+   "blurbKn": "ಬ್ರೆಡ್, ಫಿಲ್ಲಿಂಗ್ ಆರಿಸಿ, ಹೆಚ್ಚುವರಿ ಸೇರಿಸಿ.",
+   "cat": "snack",
+   "prep": 6,
+   "eat": 10,
+   "groups": [
+    {
+     "k": "bread",
+     "label": "Bread",
+     "one": true,
+     "opts": [
+      {
+       "k": "white",
+       "n": "White",
+       "kn": "ಬಿಳಿ",
+       "p": 0
+      },
+      {
+       "k": "brown",
+       "n": "Brown",
+       "kn": "ಬ್ರೌನ್",
+       "p": 5
+      },
+      {
+       "k": "multi",
+       "n": "Multigrain",
+       "kn": "ಮಲ್ಟಿಗ್ರೇನ್",
+       "p": 10
+      },
+      {
+       "k": "sour",
+       "n": "Sourdough",
+       "kn": "ಸೋರ್‌ಡೋ",
+       "p": 25
+      }
+     ]
+    },
+    {
+     "k": "filling",
+     "label": "Filling",
+     "one": true,
+     "base": true,
+     "def": "cheesecorn",
+     "opts": [
+      {
+       "k": "vegg",
+       "n": "Grilled veg",
+       "kn": "ಗ್ರಿಲ್ಡ್ ತರಕಾರಿ",
+       "p": 60
+      },
+      {
+       "k": "cheesecorn",
+       "n": "Cheese corn",
+       "kn": "ಚೀಸ್ ಕಾರ್ನ್",
+       "p": 70
+      },
+      {
+       "k": "paneer",
+       "n": "Paneer tikka",
+       "kn": "ಪನೀರ್ ಟಿಕ್ಕಾ",
+       "p": 90
+      },
+      {
+       "k": "pbb",
+       "n": "Peanut butter banana",
+       "kn": "ಪೀನಟ್ ಬಟರ್ ಬಾಳೆ",
+       "p": 60
+      },
+      {
+       "k": "egg",
+       "n": "Egg mayo",
+       "kn": "ಮೊಟ್ಟೆ ಮೇಯೊ",
+       "p": 70,
+       "veg": false
+      },
+      {
+       "k": "chicken",
+       "n": "Chicken",
+       "kn": "ಚಿಕನ್",
+       "p": 100,
+       "veg": false
+      }
+     ]
+    },
+    {
+     "k": "extra",
+     "label": "Stack on",
+     "many": true,
+     "max": 3,
+     "opts": [
+      {
+       "k": "cheese",
+       "n": "Cheese slice",
+       "kn": "ಚೀಸ್ ಸ್ಲೈಸ್",
+       "p": 20
+      },
+      {
+       "k": "mayo",
+       "n": "Mayo",
+       "kn": "ಮೇಯೊ",
+       "p": 10
+      },
+      {
+       "k": "jalapeno",
+       "n": "Jalapeño",
+       "kn": "ಜಲಪೆನೋ",
+       "p": 10
+      },
+      {
+       "k": "tomato",
+       "n": "Tomato",
+       "kn": "ಟೊಮೆಟೊ",
+       "p": 5
+      },
+      {
+       "k": "lettuce",
+       "n": "Lettuce",
+       "kn": "ಲೆಟ್ಯೂಸ್",
+       "p": 5
+      },
+      {
+       "k": "onion",
+       "n": "Onion rings",
+       "kn": "ಈರುಳ್ಳಿ",
+       "p": 5
+      },
+      {
+       "k": "olives",
+       "n": "Olives",
+       "kn": "ಆಲಿವ್",
+       "p": 15
+      }
+     ]
+    },
+    {
+     "k": "style",
+     "label": "Style",
+     "one": true,
+     "opts": [
+      {
+       "k": "grilled",
+       "n": "Grilled",
+       "kn": "ಗ್ರಿಲ್ಡ್",
+       "p": 0
+      },
+      {
+       "k": "toasted",
+       "n": "Toasted",
+       "kn": "ಟೋಸ್ಟೆಡ್",
+       "p": 0
+      },
+      {
+       "k": "cold",
+       "n": "Cold",
+       "kn": "ತಣ್ಣಗೆ",
+       "p": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "thali": {
+  "basePrice": 60,
+  "maxKatori": 4,
+  "base": [
+   {
+    "k": "rice",
+    "n": "Steamed rice",
+    "add": 0,
+    "kn": "ಅನ್ನ"
+   },
+   {
+    "k": "mudde",
+    "n": "Ragi mudde",
+    "add": 10,
+    "kn": "ರಾಗಿ ಮುದ್ದೆ"
+   },
+   {
+    "k": "rotti",
+    "n": "Jolada rotti (2)",
+    "add": 20,
+    "kn": "ಜೋಳದ ರೊಟ್ಟಿ"
+   },
+   {
+    "k": "chapati",
+    "n": "Chapati (2)",
+    "add": 10,
+    "kn": "ಚಪಾತಿ"
+   }
+  ],
+  "katori": [
+   {
+    "k": "sambar",
+    "n": "Sambar",
+    "p": 20,
+    "kn": "ಸಾಂಬಾರ್"
+   },
+   {
+    "k": "rasam",
+    "n": "Rasam",
+    "p": 15,
+    "kn": "ರಸಂ"
+   },
+   {
+    "k": "dal",
+    "n": "Dal tadka",
+    "p": 30,
+    "kn": "ದಾಲ್ ತಡ್ಕಾ"
+   },
+   {
+    "k": "kurma",
+    "n": "Veg kurma",
+    "p": 35,
+    "kn": "ವೆಜ್ ಕುರ್ಮಾ"
+   },
+   {
+    "k": "palya",
+    "n": "Seasonal palya",
+    "p": 30,
+    "kn": "ಪಲ್ಯ"
+   },
+   {
+    "k": "gojju",
+    "n": "Gojju",
+    "p": 30,
+    "kn": "ಗೊಜ್ಜು"
+   },
+   {
+    "k": "curd",
+    "n": "Curd",
+    "p": 20,
+    "kn": "ಮೊಸರು"
+   },
+   {
+    "k": "chickcurry",
+    "n": "Chicken curry",
+    "p": 70,
+    "veg": false,
+    "kn": "ಚಿಕನ್ ಕರಿ"
+   },
+   {
+    "k": "eggcurry",
+    "n": "Egg curry",
+    "p": 45,
+    "veg": false,
+    "kn": "ಮೊಟ್ಟೆ ಕರಿ"
+   }
+  ],
+  "sweet": [
+   {
+    "k": "payasam",
+    "n": "Payasam",
+    "p": 30,
+    "kn": "ಪಾಯಸ"
+   },
+   {
+    "k": "kesari",
+    "n": "Kesari bhath",
+    "p": 30,
+    "kn": "ಕೇಸರಿ ಬಾತ್"
+   },
+   {
+    "k": "holige",
+    "n": "Holige",
+    "p": 40,
+    "kn": "ಹೋಳಿಗೆ"
+   }
+  ],
+  "side": [
+   {
+    "k": "papad",
+    "n": "Papad",
+    "p": 10,
+    "kn": "ಹಪ್ಪಳ"
+   },
+   {
+    "k": "pickle",
+    "n": "Pickle",
+    "p": 5,
+    "kn": "ಉಪ್ಪಿನಕಾಯಿ"
+   },
+   {
+    "k": "buttermilk",
+    "n": "Buttermilk",
+    "p": 20,
+    "kn": "ಮಜ್ಜಿಗೆ"
+   }
+  ]
+ },
+ "lines": {
+  "k": 3,
+  "b": 1
+ }
+}

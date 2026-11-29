@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaadu Café · Counter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --forest:#1F3A2B; --moss:#6E9A5B; --leaf:#DCE7D2; --mist:#F1F3EC; --turmeric:#E3A536; --firefly:#F6D27A; --bark:#6B4F3A; --muted:#4E6354; --dark:#111A14; --card:#fff; --line:#E3EADB; --moss-light:#A9C99A; --add:#4A7A38; --red:#9B2F2F; }
+html, body { background: var(--mist); font-family: 'DM Sans', system-ui, sans-serif; color: var(--forest); -webkit-font-smoothing: antialiased; }
+button, select, input, textarea { font: inherit; color: inherit; touch-action: manipulation; }
+button { cursor: pointer; }
+h1, h2, h3 { font-weight: inherit; font-size: inherit; text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: -3px; }
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; border-radius: 8px; }
+.on-dark :focus-visible { outline-color: var(--firefly); }
+
+.top { background: var(--forest); color: var(--leaf); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: 'DM Serif Display', serif; font-size: 22px; line-height: 1.1; }
+.brand span { color: var(--turmeric); }
+.brand small { display: block; font: 600 10.5px 'DM Sans'; letter-spacing: .1em; text-transform: uppercase; color: var(--moss-light); }
+.stats { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stat { background: rgba(255,255,255,.08); border: 1px solid rgba(169,201,154,.35); border-radius: 12px; padding: 6px 12px; font-size: 12px; color: var(--moss-light); }
+.stat b { display: block; font-size: 18px; color: var(--leaf); line-height: 1.1; }
+.toplink { color: var(--leaf); font-weight: 600; font-size: 13.5px; border: 1.5px solid rgba(169,201,154,.6); border-radius: 12px; padding: 10px 14px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.net-down { background: var(--turmeric); color: var(--dark); font-weight: 600; font-size: 13px; padding: 8px 20px; }
+.net-down[hidden] { display: none; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+.alerts { padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.alert { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #FDEDEA; border: 1.5px solid var(--red); color: #5E1B1B; border-radius: 12px; padding: 8px 8px 8px 14px; font-size: 14px; font-weight: 600; }
+.alert .when { font-weight: 500; color: #7A2A2A; margin-left: 6px; }
+.alert button { min-height: 44px; padding: 0 16px; border-radius: 10px; border: none; background: var(--red); color: #fff; font-weight: 600; white-space: nowrap; }
+.calm { padding-top: 12px; font-size: 13px; color: var(--muted); }
+
+.tabs { margin-top: 12px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.tab { min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid #CFDCC3; background: var(--card); color: var(--muted); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.tab[aria-selected="true"] { background: var(--forest); border-color: var(--forest); color: var(--leaf); }
+.tab .badge { margin-left: 6px; background: var(--red); color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 12px; }
+#panel { padding: 14px 0 40px; }
+#panel:focus { outline: none; }
+.h2 { font-family: 'DM Serif Display', serif; font-size: 20px; margin: 16px 0 8px; }
+.sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; max-width: 80ch; }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 8px; max-width: 80ch; }
+.dim { color: var(--muted); }
+.empty { font-size: 13px; color: var(--muted); padding: 8px 6px; }
+
+.btn { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--forest); background: none; font-weight: 600; font-size: 13.5px; color: var(--forest); }
+.btn.pri { background: var(--forest); color: var(--leaf); }
+.btn.gold { background: var(--turmeric); border-color: var(--turmeric); color: var(--dark); }
+.btn.big { min-height: 54px; font-size: 16px; width: 100%; }
+.btn[aria-pressed="true"] { background: var(--forest); color: var(--leaf); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+select.btn { padding: 0 10px; }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { font-size: 12px; font-weight: 600; border-radius: 12px; padding: 3px 10px; white-space: nowrap; }
+.p-free { background: var(--leaf); color: var(--forest); } .p-browsing { background: #FFF1D6; color: #5A3A00; } .p-ordered { background: var(--forest); color: var(--leaf); }
+.p-waiting { background: var(--red); color: #fff; } .p-dining { background: var(--add); color: #fff; } .p-clearing { background: var(--bark); color: #fff; }
+
+/* floor plan */
+.split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 4px 0 10px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+/* ── floor map: the banyan ── */
+.zchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.zchip { font-size: 12.5px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--forest); }
+.zchip b { font-weight: 700; }
+.fmap { position: relative; width: 100%; aspect-ratio: 1000 / 800; container-type: inline-size; background: #13241A; border-radius: 22px; overflow: hidden; }
+.fmap .fbg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fl { position: absolute; transform: translate(-50%, -50%); font: 700 clamp(9px, 1.45cqw, 12px)/1 'DM Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A9C99A; white-space: nowrap; pointer-events: none; }
+.hub { position: absolute; left: 67.5%; top: 21%; width: 25%; height: 7.2%; transform: translate(-50%, -50%); border-radius: 22px; background: #2E5A3F; border: 3px solid #DCE7D2; color: #fff; display: flex; align-items: center; justify-content: center; gap: .8em; text-align: center; line-height: 1.15; pointer-events: none; }
+.hub b { font: 700 clamp(11px, 2cqw, 16px)/1.1 'DM Serif Display', serif; letter-spacing: .01em; }
+.hub span { font: 600 clamp(9px, 1.35cqw, 11.5px)/1.2 'DM Sans', sans-serif; color: #DCE7D2; }
+.ft, .fb { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0; margin: 0; cursor: pointer; font-family: 'DM Sans', sans-serif; line-height: 1.1; border: 2px solid transparent; transition: background-color .35s cubic-bezier(.16,1,.3,1), color .35s, border-color .35s, transform .35s cubic-bezier(.16,1,.3,1), opacity .25s; --p: 0; }
+.ft { --ring: color-mix(in srgb, #E5484D calc(var(--p) * 100%), #F6D27A); }
+.ft.t2 { width: 10%; aspect-ratio: 1; border-radius: 50%; }
+.ft.t4 { width: 14.6%; aspect-ratio: 4 / 3; border-radius: 22px; }
+.ft::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: -11px; height: 5px; border-radius: 3px; background: linear-gradient(to right, var(--ring) calc(var(--p) * 100%), rgba(255,255,255,.16) 0); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ft.s-ordered::before, .ft.s-waiting::before { opacity: 1; }
+.fb { width: 8.8%; aspect-ratio: 4 / 3; border-radius: 10px; border: 2px dashed #5E8A4C; background: transparent; color: #A9C99A; }
+.ft .n { font-weight: 700; font-size: clamp(11px, 2.1cqw, 16px); }
+.ft .w { font-weight: 600; font-size: clamp(10px, 1.55cqw, 12px); margin-top: 2px; }
+.ft .m { font-size: clamp(10px, 1.5cqw, 12px); opacity: .85; }
+.fb .n { font-weight: 700; font-size: clamp(10px, 1.7cqw, 13px); }
+.fb .car { width: 52%; height: auto; margin-bottom: 1px; opacity: .55; }
+@container (max-width: 520px) { .ft .w, .ft .m, .hub span, .fl.hw { display: none; } .hub b { font-size: 10px; } }
+.ft.s-free { background: #F1F3EC; color: #1F3A2B; border-color: #fff; }
+.ft.s-browsing, .fb.s-browsing { background: #F6D27A; color: #3A2A00; border: 2px solid #F6D27A; }
+.ft.s-ordered, .fb.s-ordered { background: #E8832A; color: #1B0F00; border-color: #E8832A; }
+.ft.s-waiting, .fb.s-waiting { background: #C62F2F; color: #fff; border-color: #FF8A80; }
+.ft.s-dining, .fb.s-dining { background: #6DBA78; color: #0D2A14; border-color: #6DBA78; }
+.ft.s-clearing { background: #13241A; color: #EADCCD; border: 2px dashed #C9B5A3; }
+.fb.s-browsing .car, .fb.s-ordered .car, .fb.s-waiting .car, .fb.s-dining .car { opacity: 1; }
+.fb.s-clearing { background: transparent; }
+.ft.s-browsing::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 3px solid #F6D27A; animation: fping 1.9s cubic-bezier(.16,1,.3,1) infinite; pointer-events: none; }
+.fb.s-browsing::after { content: ''; position: absolute; inset: -2px; border-radius: 12px; border: 3px solid #F6D27A; animation: fping 1.9s cubic-bezier(.16,1,.3,1) infinite; pointer-events: none; }
+.ft.s-waiting::after, .fb.s-waiting::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; border: 3px solid #FF8A80; animation: fping 1.4s cubic-bezier(.16,1,.3,1) infinite; pointer-events: none; }
+@keyframes fping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+.ft[aria-pressed="true"], .fb[aria-pressed="true"] { box-shadow: 0 0 0 3px #13241A, 0 0 0 6px #fff; }
+.ft:focus-visible, .fb:focus-visible { outline: 3px solid #F6D27A; outline-offset: 7px; }
+.ft .ib, .fb .ib { position: absolute; top: -4px; right: -4px; display: flex; gap: 3px; }
+.ib i { font-style: normal; font: 800 11px/1 'DM Sans', sans-serif; background: #C62F2F; color: #fff; border: 2px solid #13241A; border-radius: 10px; padding: 3px 5px; }
+.ib i.gold { background: #F6D27A; color: #3A2A00; }
+.fb .seat { position: absolute; top: -6px; left: -6px; width: 18px; height: 18px; border-radius: 50%; background: #F6D27A; color: #3A2A00; font: 800 11px/18px 'DM Sans', sans-serif; border: 2px solid #13241A; }
+.fb[data-drag="1"] { cursor: grab; touch-action: none; }
+.fmap.dragmode .ft:not(.s-free) { opacity: .4; }
+.fmap.dragmode .ft.s-free { box-shadow: 0 0 0 4px rgba(246,210,122,.55); }
+.fmap.dragmode .ft.over { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 6px #F6D27A; }
+.fb.dragging { opacity: .35; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 20; pointer-events: none; display: flex; align-items: center; gap: 6px; background: #F6D27A; color: #3A2A00; font: 700 12.5px 'DM Sans', sans-serif; padding: 7px 11px; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.5); white-space: nowrap; }
+.ghost svg { width: 22px; height: 11px; }
+.landed { animation: fland .8s cubic-bezier(.16,1,.3,1); }
+@keyframes fland { 0% { transform: translate(-50%, -50%) scale(.82); } 100% { transform: translate(-50%, -50%) scale(1); } }
+.fmap .roots path, .fmap .canopy { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fmap.intro .roots path { animation: fdraw 1.4s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.25s + var(--r) * .08s); }
+.fmap.intro .canopy { animation: fdraw 1.5s cubic-bezier(.16,1,.3,1) both; }
+.fmap.intro .ft, .fmap.intro .fb { animation: fin .7s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.5s + var(--i) * .06s); }
+.fmap.intro .hub { animation: fin .8s cubic-bezier(.16,1,.3,1) both; animation-delay: .2s; }
+@keyframes fdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fin { from { opacity: 0; transform: translate(-50%, -50%) scale(.7); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.fhint { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.fhint[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .fmap *, .fmap *::after, .fmap *::before { animation: none !important; transition: none !important; } .ft.s-browsing, .fb.s-browsing { box-shadow: 0 0 0 4px rgba(246,210,122,.6); } .ft.s-waiting, .fb.s-waiting { box-shadow: 0 0 0 4px rgba(255,138,128,.7); } }
+
+/* ── orders-so-far peek card ── */
+.peek { padding: 12px 14px 12px; border-left: 5px solid var(--moss); }
+.peek.in { animation: pkin .35s cubic-bezier(.16,1,.3,1); }
+@keyframes pkin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.pk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pk-top b { font: 400 17px 'DM Serif Display', serif; }
+.pk-top span { font-size: 12.5px; color: var(--muted); }
+.pk-l { list-style: none; margin: 8px 0 0; padding: 0; }
+.pk-l li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: start; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.pk-l li:first-child { border-top: 0; padding-top: 2px; }
+.pk-l .tk { font-weight: 700; }
+.pk-l .tm { display: block; font-size: 12px; color: var(--muted); }
+.pk-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; padding-top: 8px; border-top: 1px dashed #C5D3B8; font-size: 13.5px; font-weight: 700; }
+.pk-none { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+@media (prefers-reduced-motion: reduce) { .peek.in { animation: none; } }
+/* ── rush meter ── */
+.side-in { display: flex; flex-direction: column; gap: 12px; }
+.rush { padding: 12px 16px 14px; border-left: 5px solid #6DBA78; transition: border-color .5s; }
+.rush[data-level="steady"] { border-left-color: #F6D27A; } .rush[data-level="busy"] { border-left-color: #E8832A; } .rush[data-level="slammed"] { border-left-color: #C62F2F; }
+.rh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rt { font: 400 19px 'DM Serif Display', serif; margin: 0; }
+.rpill { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+.rl-quiet { background: #DDEFD9; color: #1E5A2E; } .rl-steady { background: #FFF1C7; color: #6B4A00; } .rl-busy { background: #FFE0C2; color: #7A3A00; } .rl-slammed { background: #F9D2D0; color: #8A1F1F; }
+.rg { display: block; width: 100%; max-width: 280px; margin: 4px auto 0; height: auto; }
+.rg .needle { transform-origin: 110px 106px; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+.rsub { font-size: 13.5px; color: var(--forest); margin: 6px 0 0; text-align: center; min-height: 20px; }
+.rstats { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rstats li { background: var(--mist, #F1F3EC); border-radius: 12px; padding: 8px 6px; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.25; }
+.rstats b { display: block; font-size: 16px; color: var(--forest); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .rg .needle, .rush { transition: none; } }
+/* ── bus arrival ── */
+.bus { margin: 10px 0; padding: 14px 16px; border-left: 5px solid var(--moss); }
+.bus[data-s="due"] { border-left-color: #E8832A; background: #FFF6EA; } .bus[data-s="arrived"] { border-left-color: #1F3A2B; } .bus[data-s="late"] { border-left-color: #C62F2F; }
+.bh { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bh b.nm { font-size: 16px; color: var(--forest); display: block; } .bh .meta { font-size: 13px; color: var(--muted); }
+.bt { text-align: center; min-width: 64px; background: var(--forest); color: var(--leaf); border-radius: 12px; padding: 6px 10px; }
+.bt b { display: block; font: 400 28px/1.05 'DM Serif Display', serif; } .bt span { font-size: 11px; letter-spacing: .04em; }
+.bt.here { background: var(--moss); color: #fff; } .bt.here b { font-size: 17px; line-height: 1.5; }
+.bset { font-size: 13.5px; margin: 8px 0 2px; } .bplan { font-size: 13.5px; font-weight: 600; color: var(--forest); margin: 4px 0 8px; }
+.bus[data-s="due"] .bplan { color: #7A3A00; }
+.bacts { display: flex; gap: 8px; flex-wrap: wrap; }
+.busform { margin-top: 14px; } .busform .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.busform label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+.busform input, .busform select { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; background: #fff; }
+.rbus { font-size: 13px; text-align: center; margin: 4px 0 0; padding: 6px 10px; border-radius: 10px; background: #FFF1C7; color: #6B4A00; font-weight: 600; }
+.rg .proj { transform-origin: 110px 106px; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), opacity .4s; }
+@media (prefers-reduced-motion: reduce) { .rg .proj { transition: none; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.side { position: sticky; top: 8px; display: flex; flex-direction: column; gap: 12px; }
+.ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ph h2 { font-family: 'DM Serif Display', serif; font-size: 22px; }
+.ord { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.ord:first-of-type { border-top: 0; }
+.asks { font-size: 13px; font-weight: 600; color: #5E1B1B; background: #FDEDEA; border-radius: 8px; padding: 6px 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.reward-note { font-size: 12.5px; font-weight: 600; color: #3F2F00; background: #FFF1D6; border: 1px solid #E3A536; border-radius: 8px; padding: 6px 8px; margin-top: 6px; }
+.warn { font-size: 12.5px; background: #FFF1D6; border: 1px solid #E3A536; color: #5A3A00; border-radius: 8px; padding: 6px 10px; margin: 8px 0; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: #F7F9F3; }
+td.r, th.r { text-align: right; }
+.wrap-x { overflow-x: auto; max-width: 100%; position: relative; }
+.btn, .tab, .chip { position: relative; }
+.wrap { overflow-x: clip; }
+.acts { max-width: 100%; }
+.bill-t td { padding: 6px 0; border: 0; }
+.bill-t { border: 0; background: none; }
+.bill-t .tot td { border-top: 1.5px solid var(--forest); font-size: 20px; font-weight: 700; padding-top: 10px; }
+.bill-t .m td { color: var(--muted); font-size: 12.5px; }
+.fld { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; font-size: 13px; }
+.fld label { font-weight: 600; color: var(--muted); }
+.fld input[type=text], .fld input[type=tel], .fld input[type=number], .fld input[type=email], .fld select { min-height: 44px; border: 1.5px solid #CFDCC3; border-radius: 10px; padding: 0 10px; background: #fff; font-size: 15px; }
+.fld input:focus, .fld select:focus { outline: 3px solid var(--forest); outline-offset: 1px; }
+.seg { display: flex; gap: 6px; margin: 8px 0; border: 0; }
+.seg label { flex: 1; }
+.seg input { position: absolute; opacity: 0; }
+.seg span { display: grid; place-items: center; min-height: 44px; border-radius: 10px; border: 1.5px solid var(--forest); font-weight: 600; font-size: 14px; }
+.seg input:checked + span { background: var(--forest); color: var(--leaf); }
+.seg input:focus-visible + span { outline: 3px solid var(--forest); outline-offset: 2px; }
+.msg.ok { color: #2F6B1F; }
+.msg { font-size: 13px; font-weight: 600; color: #7A1F1F; min-height: 18px; }
+
+/* new sale */
+.pos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .pos { grid-template-columns: 1fr; } }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.chip { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1.5px solid #CFDCC3; background: var(--card); color: var(--muted); font-weight: 600; font-size: 13.5px; }
+.chip[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: var(--leaf); }
+.sq { width: 100%; min-height: 44px; border: 1.5px solid #CFDCC3; border-radius: 10px; padding: 0 12px; font-size: 15px; background: #fff; }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 8px; }
+.mi { min-height: 76px; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.mi b { font-size: 14px; } .mi span { font-size: 13px; color: var(--muted); }
+.mi[aria-disabled="true"] { opacity: .5; }
+.cl { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cl:first-of-type { border-top: 0; }
+.cl .nm { flex: 1; }
+.qb { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--forest); background: none; font-size: 20px; font-weight: 700; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.kpi b { display: block; font-size: 26px; line-height: 1.15; }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.barrow { display: grid; grid-template-columns: 70px 1fr 90px; gap: 8px; align-items: center; font-size: 13px; margin: 6px 0; }
+.bar { height: 14px; background: var(--leaf); border-radius: 8px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--add); }
+.callout { background: var(--leaf); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; margin: 8px 0 12px; max-width: 80ch; }
+.chartbox { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.chartbox svg { width: 100%; height: auto; display: block; }
+.state { font-weight: 600; } .state.fresh { color: #2F6B1F; } .state.soon { color: #8A5A00; } .state.out { color: var(--red); }
+.find { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.find input { min-height: 44px; border: 1.5px solid #CFDCC3; border-radius: 10px; padding: 0 12px; background: #fff; font-size: 16px; }
+.low td { background: #FFF8F7; }
+.stars-t { color: #8A5A00; font-weight: 700; letter-spacing: 1px; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; background: var(--turmeric); color: var(--dark); border-radius: 8px; padding: 2px 8px; margin-right: 6px; }
+.tag.g { background: var(--forest); color: var(--leaf); }
+.demo { padding-top: 6px; }
+.demo details, .set { background: var(--card); border: 1px dashed #B7C8A8; border-radius: 14px; padding: 12px 16px; }
+.demo summary { font-weight: 600; cursor: pointer; min-height: 32px; }
+.demo .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 13.5px; }
+#toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 8px); background: var(--forest); color: var(--leaf); padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 600; opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; z-index: 50; }
+#toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+dialog { margin: auto; border: 0; border-radius: 18px; padding: 0; max-width: min(420px, 94vw); width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(17,26,20,.6); }
+.dlg { padding: 18px 20px 20px; max-height: 90vh; overflow-y: auto; }
+.inv { font-family: 'DM Sans', sans-serif; font-size: 13.5px; }
+.inv h2 { font-family: 'DM Serif Display', serif; font-size: 22px; text-align: center; }
+.inv .c { text-align: center; color: var(--muted); font-size: 12.5px; }
+.inv hr { border: 0; border-top: 1px dashed #9AAE90; margin: 10px 0; }
+.inv table { border: 0; background: none; font-size: 13.5px; }
+.inv td, .inv th { border: 0; padding: 3px 0; background: none; font-size: 13.5px; text-transform: none; letter-spacing: 0; color: var(--forest); }
+.inv th { font-weight: 700; border-bottom: 1px solid #9AAE90; }
+.inv .tt td { font-size: 17px; font-weight: 700; border-top: 1.5px solid var(--forest); padding-top: 6px; }
+.inv .stamp { text-align: center; font-weight: 800; letter-spacing: .12em; margin: 6px 0; }
+.inv .stamp.paid { color: #2F6B1F; } .inv .stamp.draft { color: #8A5A00; }
+@media print { body > *:not(dialog) { display: none !important; } dialog { position: static; box-shadow: none; max-width: none; } .noprint { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.emb .toplink { display: none !important; }
+</style><script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('emb');</script>
+</head><body>
+<header class="top on-dark"><h1 class="brand">Kaadu <span>Café</span><small>Counter · owner · cashier</small></h1>
+<div class="stats" aria-label="Today">
+<div class="stat"><b class="num" id="s-open">0</b>open orders</div><div class="stat"><b class="num" id="s-wait">0 min</b>longest wait</div><div class="stat"><b class="num" id="s-free">0</b>tables free</div>
+<div class="stat"><b class="num" id="s-orders">0</b>orders today</div><div class="stat"><b class="num" id="s-sales">₹0</b>sales</div><div class="stat"><b class="num" id="s-rating">–</b>rating</div><div class="stat"><b class="num" id="s-clock">–</b>time</div>
+<a class="toplink" href="kitchen.html">Kitchen display</a><a class="toplink" href="index.html">All screens</a></div></header>
+<div class="net-down" id="net-down" role="status" hidden>The café network is down. Orders are being kept on this device and will sync when it is back.</div>
+<main class="wrap"><div id="alerts" class="alerts" aria-live="polite"></div>
+<div class="tabs" role="tablist" aria-label="Counter sections"><button class="tab" role="tab" id="tab-floor" data-tab="floor" aria-selected="false" aria-controls="panel">Floor &amp; billing</button><button class="tab" role="tab" id="tab-sale" data-tab="sale" aria-selected="false" aria-controls="panel">New sale</button><button class="tab" role="tab" id="tab-orders" data-tab="orders" aria-selected="false" aria-controls="panel">Orders <span class=badge id=b-orders hidden></span></button><button class="tab" role="tab" id="tab-bills" data-tab="bills" aria-selected="false" aria-controls="panel">Bills</button><button class="tab" role="tab" id="tab-reports" data-tab="reports" aria-selected="false" aria-controls="panel">Reports</button><button class="tab" role="tab" id="tab-guests" data-tab="guests" aria-selected="false" aria-controls="panel">Guests &amp; rewards <span class=badge id=b-guests hidden></span></button><button class="tab" role="tab" id="tab-groups" data-tab="groups" aria-selected="false" aria-controls="panel">Groups &amp; drivers</button><button class="tab" role="tab" id="tab-rush" data-tab="rush" aria-selected="false" aria-controls="panel">Rush &amp; supply</button><button class="tab" role="tab" id="tab-settings" data-tab="settings" aria-selected="false" aria-controls="panel">Settings</button></div>
+<div id="panel" role="tabpanel" tabindex="-1"></div>
+<div class="demo" id="demo-slot"></div></main>
+<div id="sr-live" class="sr-only" role="status" aria-live="polite"></div><div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Bill"><div class="dlg" id="dlg-body"></div></dialog>
+<script src="core.js"></script>
+<script src="kc-remote.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const inr = n => '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const STATE_TXT = { free: 'Free', browsing: 'Looking at menu', ordered: 'Order in progress', waiting: 'Needs attention', dining: 'Eating', clearing: 'Needs clearing' };
+const STAT_PILL = { new: ['New', 'p-browsing'], cooking: ['Cooking', 'p-ordered'], ready: ['Ready', 'p-dining'], served: ['Served', 'p-dining'] };
+const itemsText = o => o.items.map(i => `${i.qty}× ${esc(i.name)}`).join(', ');
+const when = ts => new Date(ts).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+const hm = ts => new Date(ts).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+const maskP = p => '•••• ' + String(p).slice(-4);
+const maskE = to => to.includes('@') ? to.replace(/^(.).*(@.*)$/, '$1•••$2') : maskP(to);
+const packOnly = o => o.items.every(i => (KC.byId(i.id) || {}).pack);
+const isTake = o => o.mode === 'take' || o.kind === 'counter' || packOnly(o);
+
+let tab = 'floor', sel = null;
+const S = { disc: {}, pay: {}, ref: {}, sale: { cart: {}, phone: '', dtype: 'amt', dval: '', mode: 'cash', ref: '', cat: 'all', q: '' } };
+const cache = {};
+
+// ── tiny renderer: replace a container only when its HTML changed, and keep keyboard focus where it was ──
+function put(id, html) {
+  const el = document.getElementById(id); if (!el || cache[id] === html) return;
+  const act = document.activeElement;
+  if (act && act.tagName === 'SELECT' && el.contains(act)) return;     // never rebuild under an open dropdown
+  const fk = act && el.contains(act) ? (act.dataset.fk || '') : '', aid = act && el.contains(act) ? act.id : '';
+  const ss = act && 'selectionStart' in act ? act.selectionStart : null;
+  cache[id] = html; el.innerHTML = html;
+  const n = fk ? $(`[data-fk="${fk}"]`, el) : aid ? document.getElementById(aid) : null;
+  if (n) { n.focus({ preventScroll: true }); if (ss != null && n.setSelectionRange) { try { n.setSelectionRange(ss, ss); } catch (e) {} } }
+}
+// update a few elements in place (while the cashier is typing) and keep the cache honest so nothing is rebuilt under their fingers
+function patch(id, html, sels) {
+  cache[id] = html; const t = document.createElement('template'); t.innerHTML = html;
+  sels.forEach(s => { const a = $(s), b = t.content.querySelector(s); if (a && b) a.innerHTML = b.innerHTML; });
+}
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3200); $('#sr-live').textContent = m; }
+
+// ── floor plan ──
+const FT = { T01: [385, 270], T02: [550, 285], T03: [720, 270], T04: [385, 505], T05: [550, 490], T06: [720, 490], T07: [570, 718], T08: [915, 375] };
+const SEATS = { T01: 4, T02: 2, T03: 4, T04: 2, T05: 4, T06: 4, T07: 2, T08: 4 };
+const FB = Object.fromEntries(['P1', 'P2', 'P3', 'P4', 'P5', 'P6'].map((p, i) => [p, [62, 150 + i * 100]]));
+const ZONES = [['Indoor', ['T01', 'T02', 'T03', 'T04', 'T05', 'T06']], ['Verandah', ['T07']], ['Garden', ['T08']]];
+const SHORT = { free: 'Free', browsing: 'Menu', ordered: 'Ordered', waiting: 'Attend', dining: 'Eating', clearing: 'Clear' };
+const CAR = '<svg class="car" viewBox="0 0 40 20" aria-hidden="true"><rect x="2" y="6" width="36" height="10" rx="4" fill="currentColor"/><rect x="10" y="1" width="20" height="8" rx="3" fill="currentColor"/><circle cx="11" cy="17" r="3" fill="#13241A" stroke="currentColor" stroke-width="1.5"/><circle cx="29" cy="17" r="3" fill="#13241A" stroke="currentColor" stroke-width="1.5"/></svg>';
+let mapIntroDone = false, dragSuppressUntil = 0, mapHTMLMemo = '';
+const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+function bgSVG() {
+  const trees = [[860, 170, 26], [955, 215, 18], [870, 590, 24], [955, 520, 16], [940, 650, 20], [870, 100, 16]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(110,154,91,.28)"/>`).join('');
+  const win = [[330, 120], [450, 120], [570, 120], [690, 120], [330, 630], [450, 630], [570, 630], [690, 630]].map(([x, y]) => `<rect x="${x}" y="${y - 2}" width="70" height="4" rx="2" fill="rgba(246,210,122,.55)"/>`).join('');
+  return `<svg class="fbg" viewBox="0 0 1000 800" aria-hidden="true" focusable="false"><defs><pattern id="fdots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="rgba(169,201,154,.12)"/></pattern></defs>
+    <rect width="1000" height="800" fill="url(#fdots)"/><rect width="124" height="800" fill="#0A130D"/><line x1="124" y1="0" x2="124" y2="800" stroke="rgba(169,201,154,.25)" stroke-width="2"/>
+    <path d="M124 375 H262" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <ellipse cx="915" cy="375" rx="80" ry="262" fill="rgba(110,154,91,.09)" stroke="rgba(169,201,154,.35)" stroke-width="2" stroke-dasharray="7 8"/>${trees}
+    <rect x="380" y="655" width="380" height="125" rx="62" fill="rgba(246,210,122,.06)" stroke="rgba(246,210,122,.45)" stroke-width="2" stroke-dasharray="7 8"/>
+    <rect x="270" y="120" width="540" height="510" rx="72" fill="#1B3626"/>${win}
+    <rect class="canopy" x="270" y="120" width="540" height="510" rx="72" pathLength="1" fill="none" stroke="#6E9A5B" stroke-width="4"/>
+    <rect x="265" y="347" width="12" height="56" fill="#1B3626"/><circle cx="270" cy="347" r="5" fill="#DCE7D2"/><circle cx="270" cy="403" r="5" fill="#DCE7D2"/></svg>`;
+}
+// ── rush meter card ──
+const RUSH_WORD = { quiet: 'Quiet', steady: 'Steady', busy: 'Busy', slammed: 'Slammed' };
+const RUSH_TIP = { quiet: 'Good time to restock or prep ahead.', steady: 'Running smoothly.', busy: 'The queue is building. A second pair of hands would help.', slammed: 'Consider marking slow dishes sold out and telling guests the wait.' };
+let rushMemo = '';
+function rushArcs() {
+  const pt = (deg, r = 84) => [(110 + r * Math.cos(deg * Math.PI / 180)).toFixed(1), (106 + r * Math.sin(deg * Math.PI / 180)).toFixed(1)];
+  return ['#6DBA78', '#F6D27A', '#E8832A', '#C62F2F'].map((col, i) => { const a = pt(180 + 45 * i + 2.5), b = pt(180 + 45 * (i + 1) - 2.5); return `<path d="M${a[0]} ${a[1]} A84 84 0 0 1 ${b[0]} ${b[1]}" fill="none" stroke="${col}" stroke-width="18"/>`; }).join('');
+}
+function rushHTML() {
+  return rushMemo || (rushMemo = `<section class="card rush" id="rush" data-level="quiet" aria-labelledby="rush-h"><div class="rh"><h2 class="rt" id="rush-h">Rush meter</h2><span class="rpill rl-quiet" id="rush-pill">Quiet</span></div>
+    <svg class="rg" id="rush-svg" viewBox="0 0 220 156" role="img" aria-label="Rush meter"><g>${rushArcs()}</g>
+      <g class="proj" id="rush-proj" style="transform:rotate(-90deg);opacity:0" aria-hidden="true"><path d="M110 12 L105 1 L115 1Z" fill="#fff" stroke="#1F3A2B" stroke-width="1.6" stroke-linejoin="round"/></g>
+      <g class="needle" id="rush-needle" style="transform:rotate(-90deg)"><path d="M105.5 106 L110 34 L114.5 106Z" fill="#1F3A2B"/></g><circle cx="110" cy="106" r="9" fill="#1F3A2B"/><circle cx="110" cy="106" r="3.5" fill="#fff"/>
+      <text x="110" y="142" text-anchor="middle" id="rush-num" font-family="DM Serif Display, serif" font-size="26" fill="#1F3A2B">0</text>
+      <text x="8" y="126" text-anchor="start" font-size="11" fill="#4F6354">Quiet</text><text x="212" y="126" text-anchor="end" font-size="11" fill="#4F6354">Slammed</text></svg>
+    <p class="rsub" id="rush-sub"></p><p class="rbus" id="rush-bus" hidden></p>
+    <ul class="rstats"><li><b class="num" id="rs-q">0</b>min kitchen queue</li><li><b class="num" id="rs-w">0</b>min for a new order</li><li><b class="num" id="rs-f">0</b>tables in use</li></ul></section>`);
+}
+function updateRush() {
+  const box = $('#rush'); if (!box) return;
+  const r = KC.rush(), key = [r.score, r.queue, r.wait, r.tablesUsed, r.baysUsed, r.projected, r.incoming ? r.incoming.mins + '/' + r.incoming.people : ''].join('|');
+  if (box.dataset.k === key) return;
+  const first = !box.dataset.k; box.dataset.k = key;
+  const deg = -90 + r.score * 1.8, nd = $('#rush-needle');
+  if (first) { nd.style.transform = 'rotate(-90deg)'; requestAnimationFrame(() => requestAnimationFrame(() => { nd.style.transform = `rotate(${deg}deg)`; })); } else nd.style.transform = `rotate(${deg}deg)`;
+  box.dataset.level = r.level; const pill = $('#rush-pill'); pill.textContent = RUSH_WORD[r.level]; pill.className = 'rpill rl-' + r.level;
+  $('#rush-num').textContent = r.score; $('#rush-sub').textContent = RUSH_TIP[r.level];
+  { const pj = $('#rush-proj'), bb = $('#rush-bus'), on = !!r.incoming && r.projected > r.score; pj.style.transform = `rotate(${-90 + r.projected * 1.8}deg)`; pj.style.opacity = on ? 1 : 0;
+    bb.hidden = !r.incoming; if (r.incoming) bb.textContent = `${r.incoming.n > 1 ? r.incoming.n + ' buses' : 'A bus'} (${r.incoming.people} people) due in ${r.incoming.mins} min. Expect ${RUSH_WORD[r.projectedLevel]}.`; }
+  $('#rs-q').textContent = r.queue; $('#rs-w').textContent = r.wait; $('#rs-f').textContent = `${r.tablesUsed}/${r.tables}`;
+  $('#rush-svg').setAttribute('aria-label', `Rush meter: ${RUSH_WORD[r.level]}, ${r.score} out of 100. Kitchen queue about ${r.queue} minutes, a new order takes about ${r.wait} minutes, ${r.tablesUsed} of ${r.tables} tables in use, ${r.baysUsed} of ${r.bays} bays in use.`);
+}
+function mapHTML() {
+  if (mapHTMLMemo) return mapHTMLMemo;
+  const pct = ([x, y]) => `left:${x / 10}%;top:${y / 8}%`;
+  const tbl = KC.TABLES.map((p, i) => `<button class="ft t${SEATS[p] || 4}" type="button" data-act="sel" data-p="${p}" data-fk="pl${p}" style="${pct(FT[p] || [500, 400])};--i:${i}" aria-pressed="false"><span class="sr-only sr"></span><span class="n" aria-hidden="true">T${+p.slice(1)}</span><span class="w" aria-hidden="true"></span><span class="m num" aria-hidden="true"></span><span class="ib" aria-hidden="true"></span></button>`).join('');
+  const bay = KC.BAYS.map((p, i) => `<button class="fb" type="button" data-act="sel" data-p="${p}" data-fk="pl${p}" style="${pct(FB[p] || [62, 150])};--i:${i + 8}" aria-pressed="false"><span class="sr-only sr"></span>${CAR}<span class="n" aria-hidden="true">${p}</span><span class="ib" aria-hidden="true"></span></button>`).join('');
+  const lg = [['free', '#F1F3EC', 'Free'], ['browsing', '#F6D27A', 'Looking at menu'], ['ordered', '#E8832A', 'Ordered'], ['waiting', '#C62F2F', 'Needs attention'], ['dining', '#6DBA78', 'Eating'], ['clearing', 'transparent', 'Needs clearing']].map(([k, c, t]) => `<span><i class="sw" style="background:${c};border:${k === 'clearing' ? '2px dashed #6B4F3A' : '1.5px solid #1F3A2B'}"></i>${t}</span>`).join('');
+  return mapHTMLMemo = `<div class="zchips" id="zchips" role="group" aria-label="Free tables by zone"></div>
+    <div class="fmap" id="fmap" role="group" aria-label="Floor plan: indoor, verandah and garden tables, and parking bays on the highway side">${bgSVG()}
+      <span class="fl hw" style="left:6.2%;top:5.5%">Highway</span><span class="fl" style="left:54.5%;top:74.6%">Indoor</span><span class="fl hw" style="left:44.5%;top:89.8%">Verandah</span><span class="fl" style="left:91.5%;top:12%">Garden</span><span class="fl hw" style="left:19%;top:41.4%;color:#C9D8BE">Entrance</span>
+      <div class="hub" id="hub"><b>Counter</b><span id="hub-t"></span></div>${tbl}${bay}</div>
+    <div class="legend" aria-label="Colour key" style="margin-top:12px">${lg}<span><i class="sw" style="border:2px dashed #5E8A4C;background:#13241A"></i>Parking bay</span></div>
+    <p class="fhint" id="fhint" hidden>A car guest is dining in. Drag their bay onto a free table, or use “Seat guests at” in the panel.</p>`;
+}
+function updateMap() {
+  const fm = $('#fmap'); if (!fm) return;
+  const d = KC.db(); let anyDine = false;
+  [...KC.TABLES, ...KC.BAYS].forEach(p => {
+    const el = fm.querySelector(`[data-p="${p}"]`); if (!el) return;
+    const bay = p[0] === 'P', st = KC.placeState(p), os = st.orders.filter(o => o.status !== 'paid');
+    const calls = d.calls.filter(c => c.place === p && !c.done), bill = calls.some(c => c.kind === 'bill');
+    const mins = st.since ? Math.floor(KC.elapsed(st.since)) : 0;
+    const dine = bay ? os.find(o => o.kind === 'bay' && o.mode === 'dine' && !o.assignedTable && o.status !== 'served') : null;
+    if (dine) anyDine = true;
+    const key = [st.s, mins, os.map(o => o.token).join(), calls.length, bill, sel === p, dine ? dine.id : ''].join('|');
+    if (el.dataset.k === key) return; el.dataset.k = key;
+    if (el.dataset.s) el.classList.remove('s-' + el.dataset.s); el.classList.add('s-' + st.s); el.dataset.s = st.s;
+    el.setAttribute('aria-pressed', String(sel === p));
+    el.style.setProperty('--p', st.s === 'ordered' ? Math.min(1, mins / 12) : st.s === 'waiting' ? 1 : 0);
+    el.dataset.drag = dine ? '1' : ''; el.dataset.oid = dine ? dine.id : '';
+    const tm = mins ? mins + 'm' : '';
+    if (!bay) { el.querySelector('.w').textContent = SHORT[st.s]; el.querySelector('.m').textContent = st.s === 'free' ? SEATS[p] + ' seats' : tm; }
+    el.querySelector('.ib').innerHTML = (calls.length ? `<i>${calls.length}<span class="sr-only"> request${calls.length > 1 ? 's' : ''}</span></i>` : '') + (bill ? '<i class="gold">₹<span class="sr-only"> bill asked</span></i>' : '');
+    const old = el.querySelector('.seat'); if (old) old.remove(); if (dine) el.insertAdjacentHTML('afterbegin', '<span class="seat" aria-hidden="true">↗</span>');
+    el.querySelector('.sr').textContent = (`${KC.label(p)}${bay ? '' : ', ' + SEATS[p] + ' seats'}: ${st.s === 'free' ? (bay ? 'empty' : 'free') : STATE_TXT[st.s]}${tm ? ', ' + tm : ''}${bill ? ', asked for the bill' : calls.length ? ', ' + calls.length + ' request' + (calls.length > 1 ? 's' : '') : ''}${dine ? '. Dining in: drag to a free table, or choose Seat guests at in the panel' : ''}`);
+  });
+  const free = ids => ids.filter(t => KC.placeState(t).s === 'free').length;
+  const zh = ZONES.map(([n, ids]) => `<span class="zchip"><b>${free(ids)}</b> of ${ids.length} free · ${n}${n === 'Indoor' ? ' · ' + ids.reduce((a, t) => a + SEATS[t], 0) + ' seats' : ''}</span>`).join('');
+  const zc = $('#zchips'); if (zc && zc.dataset.k !== zh) { zc.dataset.k = zh; zc.innerHTML = zh; }
+  const cook = d.orders.filter(o => o.status === 'new' || o.status === 'cooking').length, rdy = d.orders.filter(o => o.status === 'ready').length;
+  const ht = cook || rdy ? `${cook} cooking${rdy ? ' · ' + rdy + ' ready' : ''}` : 'All clear';
+  if ($('#hub-t').textContent !== ht) $('#hub-t').textContent = ht;
+  $('#fhint').hidden = !anyDine;
+  if (!mapIntroDone) { mapIntroDone = true; fm.classList.add('intro'); setTimeout(() => fm.classList.remove('intro'), 2400); }
+}
+// drag a car guest from a bay onto a free table
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.fb[data-drag="1"]'); if (!b || e.button > 0) return;
+  drag = { b, oid: b.dataset.oid, x: e.clientX, y: e.clientY, on: false, pid: e.pointerId, ghost: null, over: null };
+});
+document.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const fm = $('#fmap'); if (!fm) return;
+  if (!drag.on) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    drag.on = true; try { drag.b.setPointerCapture(e.pointerId); } catch (x) {}
+    drag.b.classList.add('dragging'); fm.classList.add('dragmode');
+    drag.ghost = document.createElement('div'); drag.ghost.className = 'ghost'; drag.ghost.innerHTML = CAR + KC.label(drag.b.dataset.p); fm.appendChild(drag.ghost);
+  }
+  const r = fm.getBoundingClientRect(); drag.ghost.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px) translate(-50%, -50%) scale(1.06)`;
+  let over = null;
+  fm.querySelectorAll('.ft.s-free').forEach(t => { const q = t.getBoundingClientRect(); if (e.clientX > q.left - 10 && e.clientX < q.right + 10 && e.clientY > q.top - 10 && e.clientY < q.bottom + 10) over = t; });
+  if (over !== drag.over) { if (drag.over) drag.over.classList.remove('over'); if (over) over.classList.add('over'); drag.over = over; }
+});
+function endDrag(e, cancel) {
+  if (!drag || e.pointerId !== drag.pid) return;
+  const dg = drag; drag = null; if (!dg.on) return;
+  dragSuppressUntil = Date.now() + 350;
+  const fm = $('#fmap'); if (fm) fm.classList.remove('dragmode');
+  dg.b.classList.remove('dragging'); if (dg.over) dg.over.classList.remove('over');
+  const tp = dg.over && !cancel ? dg.over.dataset.p : null;
+  if (tp) {
+    if (dg.ghost) dg.ghost.remove();
+    KC.assign(dg.oid, tp); sel = tp; toast(`Seated ${KC.label(dg.b.dataset.p)} at ${KC.label(tp)}`);
+    delete cache['f-side']; render();
+    const t = fm && fm.querySelector(`[data-p="${tp}"]`); if (t) { t.classList.remove('landed'); void t.offsetWidth; t.classList.add('landed'); setTimeout(() => t.classList.remove('landed'), 900); }
+  } else if (dg.ghost) {
+    const g = dg.ghost, r = fm.getBoundingClientRect(), q = dg.b.getBoundingClientRect(), cx = q.left + q.width / 2 - r.left, cy = q.top + q.height / 2 - r.top;
+    if (g.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) { g.animate([{ transform: g.style.transform }, { transform: `translate(${cx}px, ${cy}px) translate(-50%, -50%) scale(.7)`, opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => g.remove(); } else g.remove();
+  }
+}
+document.addEventListener('pointerup', e => endDrag(e, false));
+document.addEventListener('pointercancel', e => endDrag(e, true));
+
+// ── selected table: orders, requests, bill ──
+const dscOf = p => S.disc[p] || { type: 'amt', value: '' };
+function billBlock(p) {
+  const dc = dscOf(p), pm = S.pay[p] || 'cash', pv = KC.billPreview(p, { type: dc.type, value: dc.value }), g = KC.db().settings;
+  if (pv.empty) return pv.pending.length ? `<div class="warn">Nothing to bill yet. ${pv.pending.map(x => '#' + x.token + ' is ' + x.status).join(', ')}.</div>` : '';
+  const rows = pv.items.map(i => `<tr><td>${i.qty}× ${esc(i.name)}</td><td class="r num">${inr(i.qty * i.price)}</td></tr>`).join('');
+  const gst = g.gstMode === 'excl' ? `<tr class="m"><td>CGST ${pv.rate / 2}%</td><td class="r num">${inr(pv.cgst)}</td></tr><tr class="m"><td>SGST ${pv.rate / 2}%</td><td class="r num">${inr(pv.sgst)}</td></tr>`
+    : `<tr class="m"><td>Includes GST ${pv.rate}% (CGST ${inr(pv.cgst)} + SGST ${inr(pv.sgst)})</td><td class="r num"></td></tr>`;
+  const totals = `<table class="bill-t" aria-label="Bill">${rows}<tr class="m"><td>Subtotal</td><td class="r num">${inr(pv.sub)}</td></tr>${pv.discount ? `<tr class="m"><td>Discount</td><td class="r num">−${inr(pv.discount)}</td></tr>` : ''}${gst}${pv.roundOff ? `<tr class="m"><td>Round off</td><td class="r num">${pv.roundOff > 0 ? '+' : '−'}${inr(Math.abs(pv.roundOff))}</td></tr>` : ''}<tr class="tot"><td>Total</td><td class="r num">${inr(pv.total)}</td></tr></table>`;
+  return `<h3 class="h2" style="font-size:17px;margin:12px 0 4px">Bill · ${pv.orders.map(t => '#' + t).join(' ')}</h3>
+    ${pv.pending.length ? `<div class="warn">${pv.pending.map(x => '#' + x.token + ' is still ' + x.status).join(', ')}. This bill covers served orders only.</div>` : ''}
+    <div id="bill-totals">${totals}</div>
+    <div class="fld"><label for="dtype">Discount</label><select id="dtype" class="btn" aria-label="Discount type"><option value="amt"${dc.type === 'amt' ? ' selected' : ''}>₹ off</option><option value="pct"${dc.type === 'pct' ? ' selected' : ''}>% off</option></select><input id="dval" type="number" min="0" inputmode="decimal" value="${esc(dc.value)}" aria-label="Discount amount" style="width:90px"></div>
+    <fieldset class="seg" aria-label="Payment mode">${Object.entries(KC.PAY_MODES).map(([k, l]) => `<label><input type="radio" name="paymode" value="${k}"${pm === k ? ' checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
+    <div id="refwrap">${pm !== 'cash' ? `<div class="fld"><label for="pref">${pm === 'upi' ? 'UPI' : 'Card'} reference (optional)</label><input id="pref" type="text" maxlength="30" value="${esc(S.ref[p] || '')}"></div>` : ''}</div>
+    <div id="settle-wrap" class="acts" style="margin-top:6px"><button class="btn pri big" type="button" data-act="settle" data-p="${p}" data-fk="settle">Take payment · <span class="num">${inr(pv.total)}</span></button><button class="btn" type="button" data-act="proforma" data-p="${p}">Show bill</button></div>`;
+}
+function peekHTML(p, st, orders) {
+  const seats = SEATS[p], mins = o => Math.floor(KC.elapsed(o.createdAt));
+  const items = orders.reduce((n, o) => n + o.items.reduce((a, i) => a + i.qty, 0), 0), total = orders.reduce((n, o) => n + o.total, 0);
+  const rows = orders.map(o => { const [l, c] = STAT_PILL[o.status] || ['', '']; const m = mins(o);
+    return `<li><span class="tk num">#${o.token}</span><span>${itemsText(o)}${o.car ? `<span class="tm">Car: ${esc(o.car)}</span>` : ''}${o.note ? `<span class="tm">Note: ${esc(o.note)}</span>` : ''}<span class="tm">${m < 1 ? 'Just now' : m + ' min ago'}</span></span><span class="pill ${c}">${l}</span></li>`; }).join('');
+  return `<section class="card peek" aria-label="Orders so far at ${KC.label(p)}"><div class="pk-top"><b>${KC.label(p)}</b><span>${seats ? seats + ' seats · ' : ''}${STATE_TXT[st.s]}</span></div>
+    ${orders.length ? `<ul class="pk-l">${rows}</ul><div class="pk-foot"><span>${items} item${items === 1 ? '' : 's'} so far</span><span class="num">${inr(total)}</span></div>` : '<p class="pk-none">No orders yet.</p>'}</section>`;
+}
+function sideHTML() {
+  if (!sel) return `<div class="card"><h2 class="h2" style="margin-top:0">Pick a table</h2><p class="sub">Tap any table or parking bay on the plan to see its orders, take payment and print the bill.</p></div>`;
+  const p = sel, d = KC.db(), st = KC.placeState(p), orders = d.orders.filter(o => (o.assignedTable || o.place) === p && o.status !== 'paid');
+  const calls = d.calls.filter(c => c.place === p && !c.done);
+  let h = peekHTML(p, st, orders) + `<div class="card"><h2 class="sr-only">${KC.label(p)}: orders, requests and bill</h2>`;
+  h += calls.map(c => { const k = c.kind || 'waiter'; return `<div class="asks"><span>Asked for ${KC.CALL_KINDS[k]}</span><button class="btn" type="button" data-act="call" data-p="${p}" data-ck="${k}" data-fk="c${k}">Done</button></div>`; }).join('');
+  h += orders.length ? orders.map(o => { const [l, c] = STAT_PILL[o.status]; const a = o.status === 'new' ? 'Start cooking' : o.status === 'cooking' ? 'Mark ready' : o.status === 'ready' ? (isTake(o) ? 'Hand over' : 'Serve') : '';
+    return `<div class="ord"><span><b>#${o.token}</b> ${itemsText(o)}${o.car ? `<br><span class="dim">Car: ${esc(o.car)}</span>` : ''}${o.note ? `<br><span class="dim">Note: ${esc(o.note)}</span>` : ''}</span><span style="display:flex;gap:6px;align-items:center"><span class="pill ${c}">${l}</span>${a ? `<button class="btn" type="button" data-act="adv" data-id="${o.id}" data-fk="o${o.id}">${a}</button>` : ''}</span></div>`; }).join('') : '<p class="empty">No open orders here.</p>';
+  const bayDine = orders.find(o => o.kind === 'bay' && o.mode === 'dine' && !o.assignedTable && o.status !== 'served');
+  if (bayDine) { const free = KC.TABLES.filter(t => KC.placeState(t).s === 'free'); h += `<div class="fld"><label for="seat">Seat guests at</label><select id="seat" class="btn" data-act="assign" data-id="${bayDine.id}"><option value="">Choose a table…</option>${free.map(t => `<option value="${t}">${KC.label(t)}</option>`).join('')}</select></div>`; }
+  orders.filter(o => o.phone && KC.rewardState(o.phone).available > 0).slice(0, 1).forEach(o => { h += `<div class="reward-note">Free ${KC.REWARD_ITEM} owed to this guest</div><div class="acts" style="margin-top:6px"><button class="btn gold" type="button" data-act="redeem" data-phone="${o.phone}" data-fk="rw">Give free ${KC.REWARD_ITEM}</button></div>`; });
+  h += billBlock(p);
+  if (st.s === 'clearing') h += `<div class="acts" style="margin-top:10px"><button class="btn pri big" type="button" data-act="clear" data-p="${p}" data-fk="clr">Table cleared</button></div>`;
+  return h + '</div>';
+}
+
+// ── invoice (also the bill preview) ──
+function invoiceHTML(b, kind) {
+  const net = b.base, gstRows = `<tr><td>Taxable value</td><td class="r num">${inr(net)}</td></tr><tr><td>CGST ${b.rate / 2}%</td><td class="r num">${inr(b.cgst)}</td></tr><tr><td>SGST ${b.rate / 2}%</td><td class="r num">${inr(b.sgst)}</td></tr>`;
+  const who = b.kinds && b.kinds.includes('counter') ? 'Counter sale' : KC.label(b.place);
+  return `<div class="inv"><h2>${esc(b.cafe || 'Kaadu Café')}</h2><p class="c">Bandipur · Mysuru</p><p class="c">GSTIN: ${b.gstin ? esc(b.gstin) : 'to be added in Settings'}</p><hr>
+    <div style="display:flex;justify-content:space-between;gap:8px"><span>${b.no === 'DRAFT' ? 'Bill preview' : 'Bill ' + esc(b.no)}</span><span>${when(b.at || Date.now())}</span></div>
+    <div>${esc(who)}${b.tokens && b.tokens.length ? ' · ' + b.tokens.map(t => '#' + t).join(' ') : ''}</div><hr>
+    <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>${b.items.map(i => `<tr><td>${esc(i.name)}</td><td class="r num">${i.qty}</td><td class="r num">${inr(i.qty * i.price)}</td></tr>`).join('')}</tbody></table><hr>
+    <table><tr><td>Subtotal</td><td class="r num">${inr(b.sub)}</td></tr>${b.discount ? `<tr><td>Discount</td><td class="r num">−${inr(b.discount)}</td></tr>` : ''}${gstRows}${b.roundOff ? `<tr><td>Round off</td><td class="r num">${b.roundOff > 0 ? '+' : '−'}${inr(Math.abs(b.roundOff))}</td></tr>` : ''}<tr class="tt"><td>Total</td><td class="r num">${inr(b.total)}</td></tr></table>
+    <p class="stamp ${kind}">${kind === 'paid' ? 'PAID · ' + esc(KC.PAY_MODES[b.payMode] || '').toUpperCase() : 'NOT PAID YET'}</p><p class="c">GST rate and scheme are placeholders until the café's accountant confirms.</p><p class="c">Thank you for stopping by!</p></div>`;
+}
+function openInvoice(b, kind) {
+  const paid = kind === 'paid';
+  $('#dlg-body').innerHTML = `<div id="inv-print">${invoiceHTML(b, kind)}</div>
+    <div class="noprint"><div class="acts" style="margin-top:12px"><button class="btn pri" type="button" data-act="print" data-fk="prt">Print</button><button class="btn" type="button" data-act="dlgclose">Close</button></div>
+    <p class="note" id="prt-note" role="status"></p>
+    ${paid ? `<div class="fld" style="margin-top:10px"><fieldset class="seg" aria-label="Send receipt by" style="flex:1 1 100%"><label><input type="radio" name="rchan2" value="whatsapp" checked><span>WhatsApp</span></label><label><input type="radio" name="rchan2" value="email"><span>Email</span></label></fieldset><label class="sr-only" for="rc2-to">Mobile number or email</label><input id="rc2-to" type="tel" value="${esc(b.phone || '')}" placeholder="Mobile number" style="flex:1"><button class="btn" type="button" data-act="sendrc" data-no="${esc(b.no)}">Send receipt</button></div><div class="msg" id="rc2-msg" role="status"></div>` : ''}</div>`;
+  const dlg = $('#dlg'); if (!dlg.open) dlg.showModal();
+  const f = $('[data-fk=prt]'); if (f) f.focus();
+}
+
+// ── counter sale (POS) ──
+const SA = S.sale;
+function chipsHTML() { return `<div class="chips" role="group" aria-label="Menu categories">${[['all', 'All'], ...Object.entries(KC.CATS)].map(([k, l]) => `<button class="chip" type="button" data-act="scat" data-c="${k}" data-fk="sc${k}" aria-pressed="${SA.cat === k}">${l}</button>`).join('')}</div>`; }
+function menuHTML() {
+  const d = KC.db(), words = SA.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const items = KC.MENU.filter(m => (SA.cat === 'all' || m.cat === SA.cat) && words.every(w => (m.name + ' ' + KC.CATS[m.cat]).toLowerCase().includes(w)));
+  return items.length ? `<div class="mgrid">${items.map(m => { const so = d.soldOut[m.id] || (m.pack && (!d.supply[m.id] || d.supply[m.id].stock <= 0)); const left = m.pack && d.supply[m.id] ? ` · ${d.supply[m.id].stock} left` : '';
+    return `<button class="mi" type="button" data-act="sadd" data-id="${m.id}" data-fk="mi${m.id}"${so ? ' aria-disabled="true"' : ''}><b>${esc(m.name)}</b><span class="num">${inr(m.price)}${so ? ' · sold out' : esc(left)}</span></button>`; }).join('')}</div>` : '<p class="empty">No item matches.</p>';
+}
+const saleItems = () => Object.entries(SA.cart).map(([id, qty]) => ({ id, qty }));
+function saleBill() { const items = saleItems().map(i => ({ id: i.id, name: KC.byId(i.id).name, price: KC.byId(i.id).price, qty: i.qty })); return { items, calc: KC.calcBill(KC.db(), items, { type: SA.dtype, value: SA.dval }) }; }
+function linesHTML() {
+  const { items } = saleBill();
+  return items.length ? items.map(i => `<div class="cl"><span class="nm">${esc(i.name)}</span><button class="qb" type="button" data-act="ssub" data-id="${i.id}" data-fk="ss${i.id}" aria-label="Remove one ${esc(i.name)}">−</button><span class="num" style="min-width:22px;text-align:center">${i.qty}</span><button class="qb" type="button" data-act="sadd" data-id="${i.id}" data-fk="sp${i.id}" aria-label="Add one more ${esc(i.name)}">+</button><span class="num" style="min-width:64px;text-align:right">${inr(i.qty * i.price)}</span></div>`).join('') : '<p class="empty">Tap items to add them.</p>';
+}
+function totalHTML() {
+  const { items, calc: c } = saleBill(); if (!items.length) return '';
+  return `<table class="bill-t" aria-label="Sale total"><tr class="m"><td>Subtotal</td><td class="r num">${inr(c.sub)}</td></tr>${c.discount ? `<tr class="m"><td>Discount</td><td class="r num">−${inr(c.discount)}</td></tr>` : ''}<tr class="m"><td>${c.gstMode === 'excl' ? 'GST ' + c.rate + '% added' : 'Includes GST ' + c.rate + '%'}</td><td class="r num">${inr(c.gst)}</td></tr>${c.roundOff ? `<tr class="m"><td>Round off</td><td class="r num">${c.roundOff > 0 ? '+' : '−'}${inr(Math.abs(c.roundOff))}</td></tr>` : ''}<tr class="tot"><td>Total</td><td class="r num">${inr(c.total)}</td></tr></table>`;
+}
+function renderSale() {
+  put('s-chips', chipsHTML()); put('s-menu', menuHTML()); put('s-lines', linesHTML()); put('s-total', totalHTML());
+  const b = $('#charge'), n = saleItems().length, c = saleBill().calc;
+  if (b) { b.disabled = !n; b.innerHTML = n ? `Charge <span class="num">${inr(c.total)}</span> · ${KC.PAY_MODES[SA.mode]}` : 'Charge'; }
+  const rw = $('#sref-wrap'); if (rw) rw.hidden = SA.mode === 'cash';
+}
+async function charge() {
+  const m = $('#s-msg'); m.textContent = '';
+  if (!saleItems().length) { m.textContent = 'Add an item first.'; return; }
+  if (SA.phone.trim() && !KC.validPhone(SA.phone)) { m.textContent = 'Enter a 10-digit mobile number, or leave it empty.'; $('#sph').focus(); return; }
+  const r = await KC.counterSale({ items: saleItems(), phone: SA.phone.trim() ? KC.phoneKey(SA.phone) : '', discount: { type: SA.dtype, value: SA.dval }, mode: SA.mode, ref: SA.ref });
+  if (!r.ok) { m.textContent = r.error || 'Could not take the sale.'; return; }
+  SA.cart = {}; SA.phone = ''; SA.dval = ''; SA.ref = ''; $('#sph').value = ''; $('#sdv').value = ''; $('#sref').value = '';
+  toast(r.order.status === 'ready' ? `Paid ${inr(r.bill.total)}. Hand the items over now.` : `Paid ${inr(r.bill.total)}. Token #${r.order.token} sent to the kitchen.`);
+  renderSale(); openInvoice(r.bill, 'paid');
+}
+
+// ── orders ──
+function ordersHTML() {
+  const d = KC.db(), open = d.orders.filter(o => o.status !== 'paid').sort((a, b) => a.createdAt - b.createdAt);
+  const collect = open.filter(o => o.status === 'ready' && isTake(o));
+  const act = o => { const a = o.status === 'new' ? 'Start cooking' : o.status === 'cooking' ? 'Mark ready' : o.status === 'ready' ? (isTake(o) ? 'Hand over' : 'Serve') : ''; return (a ? `<button class="btn" type="button" data-act="adv" data-id="${o.id}" data-fk="oa${o.id}">${a}</button> ` : '<span class="dim">Bill from the floor plan</span> ') + (o.status !== 'new' && o.status !== 'served' ? `<button class="btn" type="button" data-act="back" data-id="${o.id}" data-fk="ob${o.id}" >Undo<span class="sr-only"> order ${o.token}</span></button>` : ''); };
+  const rows = open.map(o => { const [l, c] = STAT_PILL[o.status]; return `<tr><td class="num"><b>#${o.token}</b></td><td>${o.kind === 'group' ? esc(o.group.name) : KC.label(o.assignedTable || o.place)}${isTake(o) ? ' <span class="tag">Takeaway</span>' : ''}${o.kind === 'group' ? ' <span class="tag g">GROUP</span>' : ''}</td><td>${itemsText(o)}</td><td><span class="pill ${c}">${l}</span></td><td class="num">${Math.floor(KC.elapsed(o.createdAt))} min</td><td>${act(o)}</td></tr>`; }).join('');
+  return `<h2 class="h2">Ready to collect</h2><p class="sub">Takeaway, counter and packaged orders waiting for the guest. Call the token, then tap Hand over.</p>
+    ${collect.length ? `<div class="acts">${collect.map(o => `<button class="btn gold" type="button" data-act="adv" data-id="${o.id}" data-fk="oc${o.id}" style="min-height:64px;font-size:17px">Token #${o.token} · Hand over</button>`).join('')}</div>` : '<p class="empty">Nothing waiting for pickup.</p>'}
+    <h2 class="h2">All open orders</h2>${rows ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Token</th><th>Where</th><th>Items</th><th>Status</th><th>Age</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">No open orders.</p>'}`;
+}
+
+// ── bills ──
+function todaysBills() { const t = new Date().toDateString(); return KC.db().bills.filter(b => new Date(b.at).toDateString() === t).sort((a, b) => b.at - a.at); }
+function billsHTML() {
+  const bills = todaysBills(), tot = bills.reduce((s, b) => s + b.total, 0), gst = bills.reduce((s, b) => s + b.gst, 0);
+  const rows = bills.map(b => `<tr><td><b>${esc(b.no)}</b></td><td>${hm(b.at)}</td><td>${b.kinds.includes('counter') ? 'Counter sale' : KC.label(b.place)}</td><td>${b.items.map(i => i.qty + '× ' + esc(i.name)).join(', ')}</td><td>${esc(KC.PAY_MODES[b.payMode])}</td><td class="r num">${inr(b.gst)}</td><td class="r num"><b>${inr(b.total)}</b></td><td><button class="btn" type="button" data-act="inv" data-no="${esc(b.no)}" data-fk="iv${esc(b.no)}">View</button></td></tr>`).join('');
+  return `<h2 class="h2">Today's bills</h2><p class="sub">Every paid bill with its invoice number, GST and payment mode. Open one to print it again or send the receipt.</p>
+    ${rows ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Bill</th><th>Time</th><th>Where</th><th>Items</th><th>Paid by</th><th class="r">GST</th><th class="r">Total</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>${rows}<tr><td colspan="5"><b>${bills.length} bill${bills.length === 1 ? '' : 's'}</b></td><td class="r num"><b>${inr(gst)}</b></td><td class="r num"><b>${inr(tot)}</b></td><td></td></tr></tbody></table></div>
+    <div class="acts" style="margin-top:10px"><button class="btn" type="button" data-act="copycsv">Copy bills as CSV</button></div>` : '<p class="empty">No bills yet today.</p>'}`;
+}
+
+// ── reports ──
+function hourBars(r) {
+  const hs = []; for (let h = 7; h <= 22; h++) hs.push(h);
+  const max = Math.max(1, ...hs.map(h => (r.hours[h] || { sales: 0 }).sales)), W = 680, H = 200, L = 8, B = 26, T = 14, bw = (W - L) / hs.length;
+  const g = hs.map((h, i) => { const v = (r.hours[h] || { sales: 0 }).sales, y = T + (H - T - B) * (1 - v / max), bx = L + i * bw + 3;
+    return `<rect x="${bx}" y="${y}" width="${bw - 6}" height="${H - B - y}" rx="3" fill="#4A7A38"/>${v ? `<text x="${bx + (bw - 6) / 2}" y="${y - 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F3A2B">${v >= 1000 ? Math.round(v / 100) / 10 + 'k' : v}</text>` : ''}<text x="${bx + (bw - 6) / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#4E6354">${h % 12 || 12}${h < 12 ? 'a' : 'p'}</text>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales per hour today, in rupees">${g}</svg>`;
+}
+function daySummary(r) {
+  return [`Kaadu Café · day summary · ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`, `Sales ${inr(r.sales)} from ${r.bills} bills (average ${inr(r.avgBill)})`, `Cash ${inr(r.modes.cash)} · UPI ${inr(r.modes.upi)} · Card ${inr(r.modes.card)}`, `GST in sales ${inr(r.gst)} · Discounts ${inr(r.discounts)}`,
+    `Orders ${r.orders}, still open ${r.open}`, `Kitchen: average cook ${r.avgPrep || '–'} min, average wait ${r.avgWait || '–'} min, ${r.slow} order${r.slow === 1 ? '' : 's'} over 15 min`, `Guests: rating ${r.reviews ? r.rating + ' from ' + r.reviews : 'none yet'} · free coffees given ${r.redeemed} · driver meals ${r.drivers}`,
+    'Top sellers: ' + (r.top.slice(0, 5).map(t => t.qty + '× ' + t.name).join(', ') || 'none yet')].join('\n');
+}
+function reportsHTML() {
+  const r = KC.report(), mx = Math.max(1, r.modes.cash, r.modes.upi, r.modes.card), kinds = Object.entries(r.kinds);
+  const kp = (b, s) => `<div class="kpi"><b class="num">${b}</b><span>${s}</span></div>`;
+  return `<h2 class="h2">Today at a glance</h2><div class="kpis">${kp(inr(r.sales), 'sales (paid bills)')}${kp(r.bills, 'bills')}${kp(inr(r.avgBill), 'average bill')}${kp(inr(r.gst), 'GST included in sales')}${kp(inr(r.discounts), 'discounts given')}${kp(r.open, 'orders still open')}</div>
+    <div class="two"><div><h2 class="h2">Sales by hour</h2><div class="chartbox">${hourBars(r)}</div></div>
+    <div><h2 class="h2">Paid by</h2><div class="card">${Object.entries(KC.PAY_MODES).map(([k, l]) => `<div class="barrow"><span>${l}</span><span class="bar"><i style="width:${Math.round(r.modes[k] / mx * 100)}%"></i></span><span class="num r" style="text-align:right">${inr(r.modes[k])}</span></div>`).join('')}</div>
+    <h2 class="h2">Order types</h2><div class="card">${kinds.length ? kinds.map(([k, n]) => `<div class="barrow"><span style="grid-column:1/3">${esc(k)}</span><span class="num" style="text-align:right">${n}</span></div>`).join('') : '<span class="dim">No orders yet.</span>'}</div></div></div>
+    <div class="two"><div><h2 class="h2">Top sellers</h2>${r.top.length ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Item</th><th class="r">Sold</th><th class="r">Sales</th></tr></thead><tbody>${r.top.map(t => `<tr><td>${esc(t.name)}</td><td class="r num">${t.qty}</td><td class="r num">${inr(t.sales)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Nothing sold yet.</p>'}</div>
+    <div><h2 class="h2">Kitchen speed and guests</h2><div class="kpis">${kp((r.avgPrep || '–') + ' min', 'average cooking time')}${kp((r.avgWait || '–') + ' min', 'average wait to ready')}${kp(r.slow, 'orders over 15 min')}${kp(r.reviews ? '★ ' + r.rating : '–', r.reviews + ' rating' + (r.reviews === 1 ? '' : 's'))}${kp(r.customers, 'guests with stamps')}${kp(r.drivers, 'driver meals given')}</div></div></div>
+    <h2 class="h2">Close the day</h2><p class="sub">A plain-text summary you can paste into WhatsApp for the owner.</p><pre class="card" id="day-sum" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px">${esc(daySummary(r))}</pre><div class="acts" style="margin-top:8px"><button class="btn" type="button" data-act="copyday">Copy summary</button></div>
+    <p class="note">Everything here is computed from the bills and orders in this demo. Kitchen times are real minutes, so they look short when the demo clock is sped up.</p>`;
+}
+
+// ── settings ──
+function settingsHTML() {
+  const g = KC.db().settings, opt = (v, cur, l) => `<option value="${v}"${String(cur) === String(v) ? ' selected' : ''}>${l}</option>`;
+  return `<h2 class="h2">Café and tax settings</h2><p class="sub">Placeholders until the café's accountant confirms the GST scheme. They change every bill and receipt straight away.</p>
+    <div class="set"><div class="fld"><label for="st-cafe">Café name on bills</label><input id="st-cafe" type="text" data-set="cafe" value="${esc(g.cafe)}" maxlength="40"></div>
+    <div class="fld"><label for="st-gstin">GSTIN</label><input id="st-gstin" type="text" data-set="gstin" value="${esc(g.gstin)}" maxlength="15" placeholder="29ABCDE1234F1Z5" style="text-transform:uppercase"></div>
+    <div class="fld"><label for="st-rate">GST rate</label><select id="st-rate" class="btn" data-set="gstRate">${[0, 5, 12, 18].map(v => opt(v, g.gstRate, v + '%')).join('')}</select>
+    <label for="st-mode">Menu prices</label><select id="st-mode" class="btn" data-set="gstMode">${opt('incl', g.gstMode, 'include GST')}${opt('excl', g.gstMode, 'exclude GST (added at billing)')}</select></div>
+    <div class="fld"><label for="st-g">Google review link</label><input id="st-g" type="text" data-set="googleReviewUrl" value="${esc(g.googleReviewUrl)}" placeholder="https://g.page/r/…" style="min-width:280px"></div>
+    <div class="fld"><label for="st-ban">Forest road closes at</label><select id="st-ban" class="btn" data-set="banStart">${[20, 21, 22].map(v => opt(v, g.banStart, (v - 12) + ' PM')).join('')}</select></div></div>
+    <h2 class="h2">Rules set by the owner</h2><div class="card"><p>Rewards: every ${KC.REWARD_EVERY}th paid visit earns a free ${KC.REWARD_ITEM}.</p><p style="margin-top:6px">Bus drivers: one free meal at ${KC.DRIVER_FREE_AT}+ people, two at ${KC.DRIVER_FREE_AT * 2}+.</p><p class="note">Both are placeholders in this demo.</p></div>`;
+}
+const demoHTML = `<details><summary>Demo controls (not part of the real product)</summary><div class="row"><button class="btn pri" type="button" data-act="scenario">Load a busy evening</button><button class="btn" type="button" data-act="burst">Add a rush (6 orders)</button><button class="btn" type="button" data-act="busdemo">Bus due in 15 min</button><button class="btn" type="button" data-act="reset">Clear everything</button><span>Clock speed</span><button class="btn" type="button" data-act="speed" data-v="1">×1</button><button class="btn" type="button" data-act="speed" data-v="6">×6</button><button class="btn" type="button" data-act="speed" data-v="20">×20</button></div><div class="row"><label><input type="checkbox" id="down"> Pretend the café network is down</label></div><p class="note">Timers use real minutes. Speed ×6 makes one real minute count as six, so alerts and waits can be seen quickly.</p></details>`;
+
+// ── restock form (static, so typing is never interrupted) ──
+const restockForm = () => `<h2 class="h2">Receive stock</h2><form class="fld" data-act="restock"><label for="rs-i">Product</label><select id="rs-i" class="btn">${KC.MENU.filter(m => m.pack).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select><label for="rs-q">Quantity</label><input id="rs-q" type="number" min="1" value="10" style="width:90px"><label for="rs-b">Batch code</label><input id="rs-b" type="text" maxlength="14" placeholder="BC-1203"><button class="btn pri" type="submit">Add to stock</button></form><div class="msg" id="rs-msg" role="status"></div>`;
+
+// ── Buses on the way ──
+const busForm = () => `<section class="card busform" aria-labelledby="bf-h"><h2 class="h2" id="bf-h" style="margin-top:0">Announce a bus</h2><p class="sub">When a driver or tour operator calls ahead, enter it here. The kitchen can start the batch before the bus pulls in.</p>
+  <form data-act="busadd" autocomplete="off" novalidate><div class="grid">
+    <div><label for="bs-n">Tour or operator</label><input id="bs-n" maxlength="40" placeholder="Sri Ganesh Travels"></div>
+    <div><label for="bs-v">Vehicle number</label><input id="bs-v" maxlength="14" placeholder="KA09 4412"></div>
+    <div><label for="bs-d">Driver</label><input id="bs-d" maxlength="30" placeholder="Ramesh"></div>
+    <div><label for="bs-p">People</label><input id="bs-p" type="number" inputmode="numeric" min="${KC.BUS.min}" max="${KC.BUS.max}" value="38"></div>
+    <div><label for="bs-s">Group set</label><select id="bs-s">${KC.SETS.map(x => `<option value="${x.id}">${esc(x.name)} · ${inr(x.price)}</option>`).join('')}<option value="">Decide when they arrive</option></select></div>
+    <div><label for="bs-e">Arrives in (minutes)</label><input id="bs-e" type="number" inputmode="numeric" min="1" max="120" value="20"></div>
+  </div><div class="row" style="margin-top:12px"><button class="btn pri" type="submit">Announce bus</button><span class="msg" id="bs-msg" role="status"></span></div></form></section>`;
+function busListHTML() {
+  const bs = KC.buses();
+  if (!bs.length) return '<section aria-labelledby="bl-h"><h2 class="h2" id="bl-h">Buses on the way</h2><p class="empty">No bus announced. When a driver calls ahead, announce it below and the kitchen gets a head start.</p></section>';
+  return `<section aria-labelledby="bl-h"><h2 class="h2" id="bl-h">Buses on the way</h2>${bs.map(b => {
+    const here = b.status === 'arrived', st = here ? 'arrived' : b.late ? 'late' : b.due ? 'due' : 'ok', o = b.order;
+    const plan = here ? (o ? `Here. Order #${o.token} is ${({ new: 'waiting for the kitchen', cooking: 'cooking', ready: 'ready to serve', served: 'served, pay at the counter', paid: 'paid' })[o.status] || o.status}.` : 'Here. They will order from the guest app.')
+      : b.late ? 'Due now. Mark it arrived when the bus pulls in.'
+      : !b.setId ? 'No set chosen. They will order on arrival.'
+      : o ? `Sent to the kitchen as #${o.token}. Ready about ${Math.max(0, Math.round(KC.etaMin(o)))} min from now.`
+      : b.due ? `Send it now. The batch takes about ${b.lead} min, so it is ready when they step off.`
+      : `Send it in about ${b.startIn} min. The batch takes about ${b.lead} min.`;
+    return `<article class="card bus" data-s="${st}" aria-label="Bus ${esc(b.vehicle || b.name)}"><div class="bh"><div><b class="nm">${esc(b.name)}</b><span class="meta">${esc(b.vehicle || 'No vehicle number')}${b.driver ? ' · ' + esc(b.driver) : ''} · ${b.headcount} people</span></div>
+      <div class="bt${here ? ' here' : ''}" aria-hidden="true">${here ? '<b>Here</b>' : `<b class="num">${b.mins}</b><span>MIN</span>`}</div></div>
+      <p class="bset">${b.setId ? `${esc(b.setName)} × ${b.headcount} · ${inr(b.amount)}` : 'No pre-order'}</p><p class="bplan">${plan}</p>
+      <div class="bacts">${!b.sent && b.setId ? `<button class="btn ${b.due ? 'pri' : ''}" type="button" data-act="bussend" data-id="${b.id}" data-fk="bsn${b.id}">Send to kitchen now</button>` : ''}${!here ? `<button class="btn ${b.sent || !b.setId || b.late ? 'pri' : ''}" type="button" data-act="busarrive" data-id="${b.id}" data-fk="bar${b.id}">Bus has arrived</button>` : ''}<button class="btn" type="button" data-act="buscancel" data-id="${b.id}" data-fk="bcn${b.id}">${here ? 'Bus has left' : 'Cancel'}</button></div></article>`; }).join('')}</section>`;
+}
+// ── Groups ──
+function groupsHTML() {
+  const d = KC.db(), gs = d.orders.filter(o => o.kind === 'group').sort((a, b) => b.createdAt - a.createdAt);
+  const rows = gs.map(o => `<tr><td>${new Date(o.createdAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</td><td><b>${esc(o.group.name)}</b><br>${esc(o.group.vehicle || '—')}${o.group.driver ? ' · ' + esc(o.group.driver) : ''}</td><td class="num">${o.group.headcount}</td><td>${itemsText(o)}</td><td class="num">${inr(o.total)}</td><td>${o.group.driverMeals ? o.group.driverMeals + ' free' : '—'}</td><td>${o.status === 'paid' ? 'Paid' : o.status === 'new' ? 'New' : o.status === 'cooking' ? 'Cooking' : o.status === 'ready' ? 'Ready' : 'Served, pay at counter'}${o.status === 'served' ? `<br><button class="btn pri" type="button" data-act="paygrp" data-id="${o.id}" data-fk="pg${o.id}">Bill paid</button>` : ''}</td></tr>`).join('');
+  const drv = Object.entries(d.drivers).sort((a, b) => b[1].brought - a[1].brought).map(([v, r]) => `<tr><td><b>${esc(r.name)}</b><br>${esc(r.veh || v)}</td><td>${esc(r.op)}</td><td class="num">${r.visits}</td><td class="num">${r.brought}</td><td class="num">${r.free}</td></tr>`).join('');
+  return `<p class="sub">Bus and tour halts. One person orders for the whole group, the kitchen sees one ticket, and the driver's incentive is tracked without paper.</p>
+    <div class="callout"><b>Driver rule:</b> one free meal at ${KC.DRIVER_FREE_AT}+ people, two (driver and cleaner) at ${KC.DRIVER_FREE_AT * 2}+. Change the numbers once the owner decides the real rule.</div>
+    <h2 class="h2">Today's group orders</h2>${rows ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Time</th><th>Group</th><th>People</th><th>Order</th><th>Total</th><th>Driver meal</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">No group orders yet. Open the customer app with <b>?g=1</b> to place one.</p>'}
+    <h2 class="h2">Regular drivers</h2><div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Driver</th><th>Operator</th><th>Visits</th><th>Passengers brought</th><th>Free meals given</th></tr></thead><tbody>${drv}</tbody></table></div>
+    <p class="note">Sample drivers are demo data. Real ones are added automatically from the vehicle number on each group order.</p>`;
+}
+
+// ── Guests: reviews, rewards, receipts ──
+function guestsHTML() {
+  const d = KC.db(), ov = KC.overview();
+  const rv = [...d.reviews].sort((a, b) => b.at - a.at).map(r => `<tr class="${r.stars < 4 ? 'low' : ''}"><td>${when(r.at)}</td><td>#${r.token} · ${KC.label(r.place)}</td><td><span class="stars-t" aria-hidden="true">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span> <span class="sr-only">${r.stars} of 5 stars</span></td><td>${esc(r.text) || '<span class="dim">No comment</span>'}</td><td>${r.stars < 4 ? '<b>Private. Follow up</b>' : 'Invited to share on Google'}</td></tr>`).join('');
+  const cust = Object.values(d.customers).sort((a, b) => (b.last || 0) - (a.last || 0)).map(c => { const r = KC.rewardState(c.phone); return `<tr><td>${maskP(c.phone)}</td><td class="num">${c.visits}</td><td class="num">${r.inCycle} of ${KC.REWARD_EVERY}</td><td class="num">${r.available}</td><td>${c.last ? when(c.last) : ''}</td><td>${r.available > 0 ? `<button class="btn gold" type="button" data-act="redeem" data-phone="${c.phone}" data-fk="rd${c.phone}">Give free ${KC.REWARD_ITEM}</button>` : ''}</td></tr>`; }).join('');
+  let found = '';
+  if (lookupDone) { const k = KC.phoneKey(lookup), c = d.customers[k]; found = !KC.validPhone(lookup) ? '<p class="note" role="status">Enter the guest\'s 10-digit number.</p>' : !c ? '<p class="note" role="status">No stamps yet for that number.</p>' : (() => { const r = KC.rewardState(k); return `<p class="callout" role="status">${r.visits} visit${r.visits === 1 ? '' : 's'}, stamp ${r.inCycle} of ${KC.REWARD_EVERY}. ${r.available > 0 ? `<b>${r.available} free ${KC.REWARD_ITEM} to give.</b> <button class="btn gold" type="button" data-act="redeem" data-phone="${k}" data-fk="rdf">Give free ${KC.REWARD_ITEM}</button>` : `${r.toNext} more for a free ${KC.REWARD_ITEM}.`}</p>`; })(); }
+  const rc = [...d.receipts].sort((a, b) => b.at - a.at).map(r => `<tr><td>${when(r.at)}</td><td>#${r.token}</td><td>${r.channel === 'email' ? 'Email' : 'WhatsApp'}</td><td>${esc(maskE(r.to))}</td><td>Demo: logged, not sent</td></tr>`).join('');
+  return `<h2 class="h2">Guest ratings</h2><p class="sub">${ov.reviews ? `Average ${ov.avg} out of 5 from ${ov.reviews} rating${ov.reviews === 1 ? '' : 's'}.` : 'No ratings yet.'} Guests who give 4 or 5 stars are invited to share on Google. Lower ratings stay private and show here for follow-up.</p>
+    ${rv ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>When</th><th>Order</th><th>Rating</th><th>Comment</th><th>What happened</th></tr></thead><tbody>${rv}</tbody></table></div>` : '<p class="empty">Ratings appear here once a guest has paid and rated.</p>'}
+    <h2 class="h2">Rewards for regulars</h2><p class="sub">Every ${KC.REWARD_EVERY}th paid visit earns a free ${KC.REWARD_ITEM}, counted by mobile number. This is a placeholder rule for the owner to decide. Bus drivers have their own ledger in Groups &amp; drivers.</p>
+    <form class="find" data-act="find"><label for="lk" class="sub" style="margin:0">Guest's number</label><input id="lk" type="tel" inputmode="numeric" maxlength="14" value="${esc(lookup)}" placeholder="98765 43210"><button class="btn pri" type="submit" data-fk="lkgo">Look up</button></form>${found}
+    ${cust ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Guest</th><th>Visits</th><th>Stamps</th><th>Free to give</th><th>Last visit</th><th><span class="sr-only">Action</span></th></tr></thead><tbody>${cust}</tbody></table></div>` : '<p class="empty">No stamps yet. Guests add their number when they order.</p>'}
+    <h2 class="h2">Receipts requested</h2><p class="sub">What guests asked for after paying.</p>
+    ${rc ? `<div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>When</th><th>Order</th><th>Channel</th><th>To</th><th>Status</th></tr></thead><tbody>${rc}</tbody></table></div>` : '<p class="empty">No receipt requests yet.</p>'}
+    <p class="note">Receipts are logged here only. Sending by WhatsApp or email needs a WhatsApp Business provider and an email service, which come with the real backend.</p>`;
+}
+
+// ── Insights: rush forecast + supply link ──
+function chartSVG() {
+  const now = new Date(), f = KC.forecast(now.getDay()), ban = KC.db().settings.banStart, W = 680, H = 230, L = 34, B = 30, T = 18, bw = (W - L - 8) / f.length;
+  const max = Math.max(...f.map(x => x.n)) + 4, y = n => T + (H - T - B) * (1 - n / max);
+  const actual = {}; KC.db().orders.forEach(o => { const h = new Date(o.createdAt).getHours(); actual[h] = (actual[h] || 0) + 1; });
+  const top = [...f].sort((a, b) => b.n - a.n).slice(0, 2).map(x => x.h);
+  let g = '';
+  [0, 10, 20, 30].filter(v => v <= max).forEach(v => { g += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#E3EADB"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#4E6354">${v}</text>`; });
+  f.forEach((x, i) => { const bx = L + i * bw + 3, h = x.h, hot = top.includes(h);
+    g += `<rect x="${bx}" y="${y(x.n)}" width="${bw - 6}" height="${H - B - y(x.n)}" rx="3" fill="${hot ? '#E3A536' : '#4A7A38'}"${h === now.getHours() ? ' stroke="#1F3A2B" stroke-width="2"' : ''}/>`;
+    if (hot) g += `<text x="${bx + (bw - 6) / 2}" y="${y(x.n) - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F3A2B">${x.n}</text>`;
+    g += `<text x="${bx + (bw - 6) / 2}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#4E6354">${h % 12 || 12}${h < 12 ? 'a' : 'p'}</text>`;
+    if (actual[h]) g += `<circle cx="${bx + (bw - 6) / 2}" cy="${y(actual[h])}" r="5" fill="#1F3A2B" stroke="#fff" stroke-width="1.5"/>`; });
+  const bi = f.findIndex(x => x.h === ban); if (bi >= 0) { const bx = L + bi * bw; g += `<line x1="${bx}" x2="${bx}" y1="${T - 8}" y2="${H - B}" stroke="#9B2F2F" stroke-dasharray="5 4" stroke-width="2"/><text x="${bx - 6}" y="${T - 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#9B2F2F">Forest road closes</text>`; }
+  const pk = f.reduce((a, b) => b.n > a.n ? b : a), hh = h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+  const summary = `Orders per hour, modelled for today. Busiest hour is ${hh(pk.h)} with about ${pk.n} orders.`;
+  return { svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${summary}">${g}</svg>`, pk, hh, f, summary };
+}
+function insightsHTML() {
+  const c = chartSVG(), pk = c.pk, rows = KC.supplyRows();
+  const soonRows = rows.filter(r => r.state !== 'fresh');
+  const sup = rows.map(r => `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.batch)}</td><td class="num">${r.stock}</td><td class="num">${Math.max(0, r.daysLeft)} days</td><td class="state ${r.state}">${r.state === 'out' ? 'Out of stock' : r.state === 'soon' ? 'Sell soon' : 'Fresh'}</td></tr>`).join('');
+  return `<h2 class="h2">Today's rush</h2><p class="sub">Orders per hour. Dots show what has actually come in today; bars are the model. It expects a surge in the hours before the forest road closes.</p>
+    <div class="chartbox">${c.svg}</div>
+    <div class="callout"><b>Plan for ${c.hh(pk.h)}:</b> about ${pk.n} orders. Have batter, chutneys and tea decoction ready by ${c.hh(pk.h - 1)}, and put one extra person on the floor from ${c.hh(pk.h - 2)}.</div>
+    <p class="note"><b>These bars are modelled, not measured.</b> Once the café has a few weeks of real orders, this chart switches to the average of the same weekday, and the closing time becomes the owner's own setting.</p>
+    <h2 class="h2">Made by us: supply link</h2><p class="sub">Packaged goods from the processing unit, sold at the counter and in the guest menu. Stock drops with every sale, and anything close to expiry is flagged.</p>
+    <div class="wrap-x" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th>Product</th><th>Batch</th><th>In stock</th><th>Best before</th><th>Status</th></tr></thead><tbody>${sup}</tbody></table></div>
+    <p class="note">${soonRows.length ? soonRows.map(r => esc(r.name)).join(', ') + ' need attention. ' : ''}Batches, expiry and stock here are sample data; the live link to the cold storage and processing unit comes in a later phase.</p>`;
+}
+
+
+
+// ── frame ──
+const TABS = ['floor', 'sale', 'orders', 'bills', 'reports', 'guests', 'groups', 'rush', 'settings'];
+const SKEL = {
+  floor: '<div class="split"><div id="f-map"></div><div class="side"><div id="f-rush"></div><div class="side-in" id="f-side"></div></div></div>',
+  sale: `<div class="pos"><div><label class="sr-only" for="sq">Search the menu</label><input id="sq" class="sq" type="search" placeholder="Search the menu" autocomplete="off"><div id="s-chips"></div><div id="s-menu"></div></div>
+    <div class="side"><div class="card"><h2 class="h2" style="margin-top:0">Counter sale</h2><p class="sub">Take the order and the payment together. The kitchen gets a token; packaged items are handed over straight away.</p><div id="s-lines"></div>
+    <div class="fld"><label for="sph">Guest mobile (rewards and receipt)</label><input id="sph" type="tel" inputmode="numeric" maxlength="14" placeholder="98765 43210"></div>
+    <div class="fld"><label for="sdt">Discount</label><select id="sdt" class="btn" aria-label="Discount type"><option value="amt">₹ off</option><option value="pct">% off</option></select><input id="sdv" type="number" min="0" inputmode="decimal" aria-label="Discount amount" style="width:90px"></div>
+    <fieldset class="seg" aria-label="Payment mode">${/*PM*/''}</fieldset>
+    <div class="fld" id="sref-wrap" hidden><label for="sref">Reference (optional)</label><input id="sref" type="text" maxlength="30"></div>
+    <div id="s-total"></div><div class="msg" id="s-msg" role="alert"></div><button class="btn pri big" type="button" id="charge" data-act="charge" disabled>Charge</button></div></div></div>`,
+};
+const ONE = '<div id="main"></div>';
+SKEL.groups = '<div id="bus-list"></div><div id="bus-form"></div><div id="main"></div>';
+function setTab(t) {
+  tab = t; Object.keys(cache).forEach(k => delete cache[k]);
+  $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $('#panel').setAttribute('aria-labelledby', 'tab-' + t);
+  $('#panel').innerHTML = (SKEL[t] || (t === 'rush' ? '<div id="main"></div><div id="form"></div>' : ONE));
+  if (t === 'sale') { $('.seg', $('#panel')).innerHTML = Object.entries(KC.PAY_MODES).map(([k, l]) => `<label><input type="radio" name="smode" value="${k}"${SA.mode === k ? ' checked' : ''}><span>${l}</span></label>`).join(''); $('#sph').value = SA.phone; $('#sdt').value = SA.dtype; $('#sdv').value = SA.dval; $('#sq').value = SA.q; $('#sref').value = SA.ref; }
+  render();
+}
+let lookup = '', lookupDone = false;
+function render() {
+  chrome();
+  if (tab === 'floor') { put('f-rush', rushHTML()); put('f-map', mapHTML()); put('f-side', sideHTML()); updateMap(); updateRush(); }
+  else if (tab === 'sale') renderSale();
+  else if (tab === 'orders') put('main', ordersHTML());
+  else if (tab === 'bills') put('main', billsHTML());
+  else if (tab === 'reports') put('main', reportsHTML());
+  else if (tab === 'guests') put('main', guestsHTML());
+  else if (tab === 'groups') { put('bus-list', busListHTML()); put('bus-form', busForm()); put('main', groupsHTML()); }
+  else if (tab === 'rush') { put('main', insightsHTML() + ''); put('form', restockForm()); }
+  else if (tab === 'settings') put('main', settingsHTML());
+}
+function chrome() {
+  const d = KC.db(), open = d.orders.filter(o => ['new', 'cooking', 'ready'].includes(o.status)), ov = KC.overview();
+  $('#s-open').textContent = open.length;
+  $('#s-wait').textContent = Math.max(0, ...open.map(o => Math.floor(KC.elapsed(o.createdAt)))) + ' min';
+  $('#s-free').textContent = KC.TABLES.filter(t => KC.placeState(t).s === 'free').length + '/' + KC.TABLES.length;
+  $('#s-orders').textContent = ov.orders; $('#s-sales').textContent = inr(ov.sales);
+  $('#s-rating').textContent = ov.reviews ? '★ ' + ov.avg + ' (' + ov.reviews + ')' : '–';
+  $('#s-clock').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const low = d.reviews.filter(r => r.stars < 4).length, gb = $('#b-guests'); gb.hidden = !low; gb.textContent = low;
+  const rd = d.orders.filter(o => o.status === 'ready' && isTake(o)).length, ob = $('#b-orders'); ob.hidden = !rd; ob.textContent = rd;
+  $('#net-down').hidden = d.settings.serverUp;
+  const dn = $('#down'); if (dn) dn.checked = !d.settings.serverUp;
+  $$('[data-act=speed]').forEach(b => b.setAttribute('aria-pressed', String(parseInt(b.dataset.v, 10) === d.settings.speed)));
+  const al = KC.alerts(), box = $('#alerts'), sig = al.map(a => a.k + a.mins).join();
+  if (box.dataset.sig !== sig) { box.dataset.sig = sig;
+    box.innerHTML = al.length ? al.map(a => { const lab = { unacked: 'Start cooking', unserved: 'Serve', call: 'Answered', clearing: 'Table cleared', bus: 'Send to kitchen' }[a.kind]; return `<div class="alert" role="group"><span>${esc(a.msg)}<span class="when num">${a.mins} min</span></span><button type="button" data-act="alert" data-kind="${a.kind}" data-ck="${a.ck || ''}" data-k="${a.k}" data-p="${a.place}" data-fk="al${a.k}">${lab}</button></div>`; }).join('') : '<p class="calm">All quiet. Nobody has been waiting too long.</p>'; }
+}
+function floorInput() { if (tab !== 'floor') return; patch('f-side', sideHTML(), ['#bill-totals', '#refwrap', '#settle-wrap']); }
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act],[data-tab]'); if (!b) return;
+  if (Date.now() < dragSuppressUntil && b.closest('.fb')) return;
+  if (b.dataset.tab) { setTab(b.dataset.tab); return; }
+  const a = b.dataset.act, id = b.dataset.id, p = b.dataset.p;
+  if (b.tagName === 'FORM') return;
+  switch (a) {
+    case 'sel': sel = p; render(); { const n = $(`#fmap [data-fk="pl${p}"]`) || $(`[data-fk="pl${p}"]`); if (n) n.focus({ preventScroll: true }); const pk = $('.peek'); if (pk) { pk.classList.remove('in'); void pk.offsetWidth; pk.classList.add('in'); } } return;
+    case 'adv': KC.advance(id); break;
+    case 'back': KC.back(id); break;
+    case 'call': KC.answerCall(p, b.dataset.ck); break;
+    case 'clear': KC.cleared(p); break;
+    case 'redeem': KC.redeemReward(b.dataset.phone); break;
+    case 'settle': { const dc = dscOf(p), r = await KC.settle(p, { mode: S.pay[p] || 'cash', discount: { type: dc.type, value: dc.value }, ref: S.ref[p] || '' }); if (!r.ok) { toast(r.error); break; } delete S.disc[p]; delete S.ref[p]; delete S.pay[p]; toast(`Paid ${inr(r.bill.total)}. Bill ${r.bill.no}.`); openInvoice(r.bill, 'paid'); break; }
+    case 'proforma': { const dc = dscOf(p), pv = KC.billPreview(p, { type: dc.type, value: dc.value }); openInvoice(Object.assign({}, pv, { no: 'DRAFT', at: Date.now(), cafe: KC.db().settings.cafe, gstin: KC.db().settings.gstin, tokens: pv.orders, kinds: [] }), 'draft'); return; }
+    case 'inv': { const bl = KC.billByNo(b.dataset.no); if (bl) openInvoice(bl, 'paid'); return; }
+    case 'print': { try { window.print(); } catch (err) {} $('#prt-note').textContent = 'No printer is connected in this demo. The bill is laid out for an 80 mm receipt printer; tell me the printer model to match it.'; return; }
+    case 'dlgclose': $('#dlg').close(); return;
+    case 'sendrc': { const bl = KC.billByNo(b.dataset.no), ch = ($('input[name=rchan2]:checked') || {}).value || 'whatsapp', m = $('#rc2-msg'); const r = await KC.sendReceipt(bl.orderIds[0], ch, $('#rc2-to').value); m.className = 'msg' + (r.ok ? ' ok' : ''); m.textContent = r.ok ? 'Receipt requested. Demo: it is logged, nothing is actually sent yet.' : r.error; return; }
+    case 'copycsv': { const rows = [['Bill', 'Time', 'Where', 'Items', 'Paid by', 'GST', 'Total'], ...todaysBills().map(x => [x.no, hm(x.at), KC.label(x.place), x.items.map(i => i.qty + 'x ' + i.name).join('; '), KC.PAY_MODES[x.payMode], x.gst, x.total])]; const csv = rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n'); try { navigator.clipboard.writeText(csv).then(() => toast('Bills copied as CSV'), () => toast('Copy was blocked here. Select and copy the table instead.')); } catch (err) { toast('Copy was blocked here.'); } return; }
+    case 'copyday': { try { navigator.clipboard.writeText($('#day-sum').textContent).then(() => toast('Summary copied'), () => toast('Copy was blocked here. Select the text and copy it.')); } catch (err) { toast('Copy was blocked here.'); } return; }
+    case 'scat': SA.cat = b.dataset.c; renderSale(); { const n = $(`[data-fk="sc${SA.cat}"]`); if (n) n.focus(); } return;
+    case 'sadd': { const m = KC.byId(id), d = KC.db(); if (d.soldOut[id] || (m.pack && (!d.supply[id] || d.supply[id].stock <= (SA.cart[id] || 0)))) { toast(m.name + ' is sold out'); return; } SA.cart[id] = (SA.cart[id] || 0) + 1; renderSale(); return; }
+    case 'ssub': SA.cart[id] = (SA.cart[id] || 0) - 1; if (SA.cart[id] <= 0) delete SA.cart[id]; renderSale(); return;
+    case 'charge': charge(); return;
+    case 'scenario': KC.scenario(); break;
+    case 'burst': KC.burst(6); break;
+    case 'busdemo': KC.busDemo(15); break;
+    case 'bussend': { const r = await KC.busSend(id); toast(r.ok ? 'Sent to the kitchen' : r.error); break; }
+    case 'busarrive': { const r = await KC.busArrive(id); toast(r.ok === false ? (r.error || 'Could not update') : 'Marked arrived'); break; }
+    case 'buscancel': KC.busCancel(id); break;
+    case 'paygrp': KC.payGroup(id); break;
+    case 'reset': KC.reset(); break;
+    case 'speed': KC.setting('speed', parseInt(b.dataset.v, 10)); break;
+    case 'alert': { const k = b.dataset.kind; if (k === 'unacked' || k === 'unserved') KC.advance(b.dataset.k.slice(1)); else if (k === 'call') KC.answerCall(p, b.dataset.ck); else if (k === 'clearing') KC.cleared(p); else if (k === 'bus') KC.busSend(b.dataset.k.slice(1)); break; }
+    default: return;
+  }
+  $('#sr-live').textContent = 'Updated';
+});
+document.addEventListener('input', e => {
+  const t = e.target, id = t.id;
+  if (id === 'dval') { S.disc[sel] = Object.assign(dscOf(sel), { value: t.value }); floorInput(); }
+  else if (id === 'pref') { S.ref[sel] = t.value; }
+  else if (id === 'sq') { SA.q = t.value.slice(0, 40); renderSale(); }
+  else if (id === 'sph') SA.phone = t.value;
+  else if (id === 'sdv') { SA.dval = t.value; renderSale(); }
+  else if (id === 'sref') SA.ref = t.value;
+  else if (id === 'lk') { lookup = t.value; lookupDone = false; }
+});
+document.addEventListener('change', e => {
+  const t = e.target, id = t.id;
+  if (t.dataset.act === 'assign' && t.value) { KC.assign(t.dataset.id, t.value); t.blur(); delete cache['f-side']; delete cache['f-map']; render(); return; }
+  if (id === 'dtype') { S.disc[sel] = Object.assign(dscOf(sel), { type: t.value }); floorInput(); return; }
+  if (t.name === 'paymode') { S.pay[sel] = t.value; floorInput(); return; }
+  if (id === 'sdt') { SA.dtype = t.value; renderSale(); return; }
+  if (t.name === 'smode') { SA.mode = t.value; renderSale(); return; }
+  if (id === 'down') { KC.setting('serverUp', !t.checked); return; }
+  if (t.dataset.set) { const k = t.dataset.set, v = ['gstRate', 'banStart'].includes(k) ? parseInt(t.value, 10) : k === 'gstin' ? t.value.toUpperCase().trim() : t.value.trim(); KC.setting(k, v); toast('Saved'); }
+});
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (f.dataset.act === 'busadd') { e.preventDefault(); const r = await KC.busAdd({ name: $('#bs-n').value, vehicle: $('#bs-v').value, driver: $('#bs-d').value, headcount: $('#bs-p').value, setId: $('#bs-s').value, etaMin: $('#bs-e').value }); const m = $('#bs-msg'); m.className = 'msg' + (r.ok ? ' ok' : ''); m.textContent = r.ok ? 'Bus announced.' : r.error; if (r.ok) { ['#bs-n', '#bs-v', '#bs-d'].forEach(x => { $(x).value = ''; }); delete cache['bus-list']; render(); toast('Bus announced'); } return; }
+  if (f.dataset.act === 'find') { e.preventDefault(); lookup = $('#lk').value; lookupDone = true; delete cache.main; render(); return; }
+  if (f.dataset.act === 'restock') { e.preventDefault(); const r = await KC.restock($('#rs-i').value, $('#rs-q').value, $('#rs-b').value.trim()); $('#rs-msg').textContent = r ? 'Stock added.' : 'Enter a quantity of 1 or more.'; if (r) { $('#rs-b').value = ''; toast('Stock added'); } }
+});
+KC.on(render);
+setInterval(render, 2000);
+setTab('floor');
+if (!KC.REMOTE) $('#demo-slot').innerHTML = demoHTML;   // the demo panel only exists in the stand-alone prototype
+
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR stickers · Kaadu Café</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #1b2a20; background: #f4f2ea; }
+  header { padding: 18px 24px; background: #1f3b2c; color: #fff; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header a, header button { color: #fff; background: none; border: 1.5px solid #a9c99a; border-radius: 10px; padding: 9px 14px; font: 600 14px system-ui; cursor: pointer; text-decoration: none; }
+  main { padding: 20px 24px 40px; }
+  .note { max-width: 760px; line-height: 1.5; color: #4a5a4f; }
+  #msg { padding: 14px 24px; color: #b3261e; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 18px; }
+  .card { background: #fff; border: 1px solid #d9d6c8; border-radius: 14px; padding: 16px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+  .card h2 { margin: 0 0 2px; font-size: 22px; }
+  .card p { margin: 0 0 8px; color: #55655a; font-size: 13px; }
+  .card svg { width: 190px; height: 190px; }
+  .card small { display: block; margin-top: 8px; color: #8a948d; font-size: 10px; word-break: break-all; }
+  @media print { header, .note, #msg { display: none; } body { background: #fff; } main { padding: 0; } .grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } .card { border: 1px dashed #999; } }
+</style>
+</head>
+<body>
+<header><h1>QR stickers</h1><button id="print" type="button">Print</button><a href="/app/counter.html">Back to counter</a></header>
+<div id="msg" role="alert" hidden></div>
+<main>
+  <p class="note">One sticker for every table, parking bay and the group area. A guest scans it with the phone camera and the menu opens already knowing where they are sitting. Each code is signed by this café's server, so a code that is copied or guessed does not work. Print on sticker paper and keep a spare set: if a code is lost the owner can print it again here.</p>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="/app/qrcode.js"></script>
+<script>
+(async () => {
+  const msg = document.getElementById('msg'), grid = document.getElementById('grid');
+  document.getElementById('print').addEventListener('click', () => window.print());
+  let res;
+  try { res = await fetch('/api/staff/qr', { credentials: 'same-origin' }); } catch (e) { msg.hidden = false; msg.textContent = 'Cannot reach the café system.'; return; }
+  if (res.status === 401 || res.status === 403) { msg.hidden = false; msg.innerHTML = 'Only the owner can print these. Sign in as the owner on the <a href="/app/counter.html">counter screen</a>, then reload this page.'; return; }
+  const { places } = await res.json();
+  const name = p => p.kind === 'group' ? 'Group / bus order' : p.kind === 'bay' ? p.label : p.label;
+  const sub = p => p.kind === 'group' ? 'Scan to order for your group' : p.kind === 'bay' ? 'Scan to order from your car' : 'Scan to order at your table';
+  for (const p of places) {
+    const url = location.origin + p.path;
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    const card = document.createElement('div'); card.className = 'card';
+    const h = document.createElement('h2'); h.textContent = name(p);
+    const s = document.createElement('p'); s.textContent = sub(p);
+    const holder = document.createElement('div'); holder.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    const u = document.createElement('small'); u.textContent = p.id;
+    card.append(h, s, holder, u); grid.append(card);
+  }
+})();
+</script>
+</body>
+</html>
